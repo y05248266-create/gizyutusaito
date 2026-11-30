@@ -11,8 +11,9 @@
       --primary-light: #f0fdfa;
       --tool-accent: #334155;
       --purple: #7c3aed;
-      --purple-dark: #6d28d9;
       --purple-light: #f5f3ff;
+      --green: #059669;
+      --green-light: #ecfdf5;
       --blue: #0284c7;
       --blue-light: #f0f9ff;
       --red: #dc2626;
@@ -153,6 +154,35 @@
       background: #ffffff;
     }
 
+    /* 画像拡大モーダル */
+    #image-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.88);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 8500;
+      padding: 16px;
+    }
+    .img-modal-header {
+      width: 100%;
+      max-width: 1100px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    #img-modal-view {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      background: #fff;
+    }
+
     /* ヘッダー */
     header {
       background: linear-gradient(135deg, #0f172a 0%, var(--primary-dark) 100%);
@@ -265,8 +295,8 @@
     .field-chip:hover { background: #e2e8f0; }
     .field-chip.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
 
-    /* 3. 番号ゾーンカード */
-    .zones-container { display: grid; gap: 16px; }
+    /* 3. 番号ゾーンカード（常に初期状態は閉じる） */
+    .zones-container { display: grid; gap: 14px; }
     .zone-card {
       background: #ffffff;
       border: 1px solid var(--border);
@@ -274,12 +304,12 @@
       overflow: hidden;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
     }
-    .zone-card.open {
+    .zone-card.is-expanded {
       border: 2px solid var(--primary);
       box-shadow: 0 4px 14px rgba(15, 118, 110, 0.1);
     }
     .zone-header {
-      padding: 16px 20px;
+      padding: 15px 20px;
       background: #ffffff;
       display: flex;
       align-items: center;
@@ -333,12 +363,14 @@
 
     /* ゾーンの中身 */
     .zone-body {
-      display: none;
+      display: none !important;
       padding: 0 20px 20px;
       border-top: 1px solid #e2e8f0;
       background: #fafafa;
     }
-    .zone-card.open .zone-body { display: block; }
+    .zone-card.is-expanded .zone-body {
+      display: block !important;
+    }
 
     .zone-instruction {
       background: #fffbeb;
@@ -349,6 +381,37 @@
       margin: 16px 0;
       white-space: pre-wrap;
     }
+
+    /* 見本画像カード */
+    .image-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .img-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--green);
+      border-radius: 9px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .img-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .img-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+      background: #e2e8f0;
+    }
+    .img-card-body { padding: 10px 12px; }
+    .img-card-title { font-weight: bold; font-size: 0.95rem; color: #0f172a; }
+    .img-card-desc { font-size: 0.8rem; color: var(--text-sub); margin-top: 2px; }
 
     .resource-list { display: grid; gap: 10px; margin-top: 14px; }
     .res-card {
@@ -487,6 +550,15 @@
     </div>
   </div>
 
+  <!-- 見本画像拡大モーダル -->
+  <div id="image-modal">
+    <div class="img-modal-header">
+      <strong id="img-modal-title">見本画像</strong>
+      <button class="modal-btn-close" id="img-modal-close">✕ 閉じる</button>
+    </div>
+    <img id="img-modal-view" src="" alt="拡大画像">
+  </div>
+
   <!-- メイン画面 -->
   <div id="app-content" style="display:none;">
     <header>
@@ -520,7 +592,15 @@
 
   <script>
     const GRADE_STORAGE_KEY = 'tech_portal_selected_grade_name';
-    let portalData = null;
+    const GRADE_FILES = [
+      { name: '1年', file: 'grade1.json', isTool: false },
+      { name: '2年', file: 'grade2.json', isTool: false },
+      { name: '3年', file: 'grade3.json', isTool: false },
+      { name: 'その他・ツール', file: 'tools.json', isTool: true }
+    ];
+
+    let commonData = null;
+    let gradesList = [];
     let selectedGradeIdx = 0;
     let selectedField = 'すべて';
 
@@ -541,19 +621,62 @@
       appModal.style.display = 'flex';
     }
 
-    fetch('data.json?v=' + new Date().getTime())
-      .then(res => {
-        if (!res.ok) throw new Error('データの読み込みに失敗しました');
-        return res.json();
-      })
-      .then(data => {
-        portalData = data;
-        initAuth(data);
-      })
-      .catch(err => {
-        document.getElementById('app-content').style.display = 'block';
-        document.getElementById('site-title').textContent = '読み込みエラー';
+    const imgModal = document.getElementById('image-modal');
+    const imgModalView = document.getElementById('img-modal-view');
+    const imgModalTitle = document.getElementById('img-modal-title');
+
+    document.getElementById('img-modal-close').addEventListener('click', () => {
+      imgModal.style.display = 'none';
+      imgModalView.src = '';
+    });
+    imgModal.addEventListener('click', (e) => {
+      if (e.target === imgModal) {
+        imgModal.style.display = 'none';
+        imgModalView.src = '';
+      }
+    });
+
+    function openImageModal(title, imgUrl) {
+      imgModalTitle.textContent = title || '見本画像';
+      imgModalView.src = imgUrl;
+      imgModal.style.display = 'flex';
+    }
+
+    const cacheBuster = '?v=' + new Date().getTime();
+
+    Promise.all([
+      fetch('data.json' + cacheBuster).then(r => r.ok ? r.json() : {}),
+      ...GRADE_FILES.map(g =>
+        fetch(g.file + cacheBuster)
+          .then(r => r.ok ? r.json() : { zones: [] })
+          .catch(() => ({ zones: [] }))
+      )
+    ])
+    .then(([common, g1, g2, g3, tools]) => {
+      commonData = common;
+      const loadedGrades = [g1, g2, g3, tools];
+
+      // 旧data.jsonにデータが残っていた場合の自動フォールバック互換
+      const legacyGrades = common.grades || [];
+
+      gradesList = GRADE_FILES.map((meta, idx) => {
+        let zones = loadedGrades[idx].zones || [];
+        if (zones.length === 0 && legacyGrades[idx] && legacyGrades[idx].zones) {
+          zones = legacyGrades[idx].zones;
+        }
+        return {
+          grade_name: meta.name,
+          isTool: meta.isTool,
+          zones: zones
+        };
       });
+
+      initAuth(commonData);
+    })
+    .catch(() => {
+      document.getElementById('app-content').style.display = 'block';
+      document.getElementById('site-title').textContent = '読み込みエラー';
+    });
 
     function initAuth(data) {
       const pw = (data.password || '').trim();
@@ -595,19 +718,21 @@
     }
 
     function renderAll() {
-      const data = portalData;
+      const data = commonData;
       document.title = data.site_title || '技術科授業サイト';
-      document.getElementById('site-title').textContent = data.site_title || '';
+      document.getElementById('site-title').textContent = data.site_title || '技術科授業サイト';
       document.getElementById('site-subtitle').textContent = data.site_subtitle || '';
-      document.getElementById('footer-title').textContent = data.site_title || '';
+      document.getElementById('footer-title').textContent = data.site_title || '技術科授業サイト';
 
       // 1. 連絡事項
       const noticeCard = document.getElementById('notice-card');
       const noticeList = document.getElementById('notice-list');
-      const notices = data.notices || [];
+      noticeList.innerHTML = '';
+      const notices = (data.notices || []).filter(n => n && (n.title || n.body));
       if (notices.length === 0) {
         noticeCard.style.display = 'none';
       } else {
+        noticeCard.style.display = 'block';
         notices.forEach(n => {
           const li = document.createElement('li');
           li.className = 'notice-item';
@@ -623,35 +748,33 @@
       }
 
       // 2. 学年・ツールタブ（前回選択した学年を復元）
-      const grades = data.grades || [];
       const savedGradeName = localStorage.getItem(GRADE_STORAGE_KEY);
       if (savedGradeName) {
-        const foundIdx = grades.findIndex(g => g.grade_name === savedGradeName);
+        const foundIdx = gradesList.findIndex(g => g.grade_name === savedGradeName);
         if (foundIdx !== -1) {
           selectedGradeIdx = foundIdx;
         }
       }
 
       const tabBar = document.getElementById('grade-tab-bar');
-      grades.forEach((g, idx) => {
+      tabBar.innerHTML = '';
+      gradesList.forEach((g, idx) => {
         const btn = document.createElement('button');
-        const label = g.grade_name || `学年${idx + 1}`;
-        const isToolTab = label.includes('ツール') || label.includes('その他');
-        btn.className = 'grade-tab-btn' + (isToolTab ? ' tool-tab' : '') + (idx === selectedGradeIdx ? ' active' : '');
-        btn.textContent = label;
+        btn.className = 'grade-tab-btn' + (g.isTool ? ' tool-tab' : '') + (idx === selectedGradeIdx ? ' active' : '');
+        btn.textContent = g.grade_name;
         btn.addEventListener('click', () => {
           selectedGradeIdx = idx;
           selectedField = 'すべて';
-          localStorage.setItem(GRADE_STORAGE_KEY, label);
+          localStorage.setItem(GRADE_STORAGE_KEY, g.grade_name);
           document.querySelectorAll('.grade-tab-btn').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
-          renderGradeZones(grades[idx]);
+          renderGradeZones(gradesList[idx]);
         });
         tabBar.appendChild(btn);
       });
 
-      if (grades.length > 0) {
-        renderGradeZones(grades[selectedGradeIdx]);
+      if (gradesList.length > 0) {
+        renderGradeZones(gradesList[selectedGradeIdx]);
       }
     }
 
@@ -665,11 +788,17 @@
     }
 
     function renderGradeZones(grade) {
-      const zones = grade.zones || [];
+      // 「一時非表示（is_hidden）」がONのものは生徒の画面から除外し、公開中のものだけで番号を振る
+      const visibleZones = (grade.zones || []).filter(z => z && !z.is_hidden);
+
+      const numberedZones = visibleZones.map((z, idx) => ({
+        zone: z,
+        autoNumber: idx + 1
+      }));
 
       // 分野フィルターバー
       const fieldSet = new Set();
-      zones.forEach(z => { if (z.field) fieldSet.add(z.field); });
+      numberedZones.forEach(item => { if (item.zone.field) fieldSet.add(item.zone.field); });
 
       const filterBar = document.getElementById('field-filter-bar');
       filterBar.innerHTML = '';
@@ -689,25 +818,26 @@
         });
       }
 
-      // 番号ゾーン描画（すべて初期状態で閉じる）
+      // 番号ゾーン描画
       const container = document.getElementById('zones-container');
       container.innerHTML = '';
 
       const filteredZones = selectedField === 'すべて'
-        ? zones
-        : zones.filter(z => z.field === selectedField);
+        ? numberedZones
+        : numberedZones.filter(item => item.zone.field === selectedField);
 
       if (filteredZones.length === 0) {
-        container.innerHTML = '<p class="empty-msg">現在ここに登録されている項目はありません。</p>';
+        container.innerHTML = '<p class="empty-msg">現在公開されている項目はありません。</p>';
         return;
       }
 
-      filteredZones.forEach((zone, zIdx) => {
-        const appItems = (zone.app_items || []).filter(x => x.html_file);
-        const webItems = (zone.web_items || []).filter(x => x.url);
-        const pdfItems = (zone.pdf_items || []).filter(x => x.file);
-        const codeItems = (zone.code_items || []).filter(x => x.code);
-        const totalCount = appItems.length + webItems.length + pdfItems.length + codeItems.length;
+      filteredZones.forEach(({ zone, autoNumber }) => {
+        const imageItems = (zone.image_items || []).filter(x => x && x.image_file);
+        const appItems = (zone.app_items || []).filter(x => x && x.html_file);
+        const webItems = (zone.web_items || []).filter(x => x && x.url);
+        const pdfItems = (zone.pdf_items || []).filter(x => x && x.file);
+        const codeItems = (zone.code_items || []).filter(x => x && x.code);
+        const totalCount = imageItems.length + appItems.length + webItems.length + pdfItems.length + codeItems.length;
 
         const card = document.createElement('div');
         card.className = 'zone-card';
@@ -720,11 +850,11 @@
         header.className = 'zone-header';
         header.innerHTML = `
           <div class="zone-left">
-            <div class="zone-num-badge">${escapeHtml(zone.zone_number || (zIdx + 1))}</div>
+            <div class="zone-num-badge">${autoNumber}</div>
             <div class="zone-title-area">
               ${fieldHtml}
               <h3 class="zone-title">${escapeHtml(zone.zone_title || '授業ゾーン')}</h3>
-              <div class="zone-count-info">教材・アプリ・資料：${totalCount}件</div>
+              <div class="zone-count-info">教材・画像・資料：${totalCount}件</div>
             </div>
           </div>
           <div class="zone-toggle-icon">▼ 開く</div>
@@ -738,6 +868,29 @@
           inst.className = 'zone-instruction';
           inst.textContent = zone.instruction;
           body.appendChild(inst);
+        }
+
+        // 見本画像・板書写真グリッド
+        if (imageItems.length > 0) {
+          const imgGrid = document.createElement('div');
+          imgGrid.className = 'image-grid';
+          imageItems.forEach(item => {
+            const imgCard = document.createElement('div');
+            imgCard.className = 'img-card';
+            const descHtml = item.description ? `<div class="img-card-desc">${escapeHtml(item.description)}</div>` : '';
+            imgCard.innerHTML = `
+              <img src="${escapeHtml(item.image_file)}" alt="${escapeHtml(item.title || '見本画像')}" loading="lazy">
+              <div class="img-card-body">
+                <div class="img-card-title">🖼️ ${escapeHtml(item.title || '見本画像')}</div>
+                ${descHtml}
+              </div>
+            `;
+            imgCard.addEventListener('click', () => {
+              openImageModal(item.title || '見本画像', item.image_file);
+            });
+            imgGrid.appendChild(imgCard);
+          });
+          body.appendChild(imgGrid);
         }
 
         const resList = document.createElement('div');
@@ -848,7 +1001,7 @@
         body.appendChild(resList);
 
         header.addEventListener('click', () => {
-          const isOpen = card.classList.toggle('open');
+          const isOpen = card.classList.toggle('is-expanded');
           header.querySelector('.zone-toggle-icon').textContent = isOpen ? '▲ 閉じる' : '▼ 開く';
         });
 
