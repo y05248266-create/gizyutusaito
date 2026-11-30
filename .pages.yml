@@ -74,7 +74,7 @@ content:
             label: この時間の進め方・指示メモ（任意）
             type: text
           - name: image_items
-            label: 【見本画像・板書写真】JPG/PNG画像をアップする項目
+            label: 【見本画像・板書写真】JPG/PNG画像をドラッグ＆ドロップ
             type: object
             list:
               collapsible:
@@ -89,10 +89,10 @@ content:
                 label: 補足説明（任意）
                 type: string
               - name: image_file
-                label: 画像ファイル（.jpg / .png）を選択
+                label: 画像ファイル（.jpg / .png）をドラッグ＆ドロップ
                 type: image
           - name: app_items
-            label: 【自作HTMLアプリ】.htmlファイルをアップする項目
+            label: 【自作HTMLアプリ】.htmlファイルをドラッグ＆ドロップ
             type: object
             list:
               collapsible:
@@ -111,8 +111,8 @@ content:
                 label: 生徒向けの説明文（任意）
                 type: string
               - name: html_file
-                label: HTMLファイル（.html）を選択
-                type: file
+                label: HTMLファイル（.html）をドラッグ＆ドロップ
+                type: image
           - name: web_items
             label: 【外部リンク・動画・提出URL】URLを貼る項目
             type: object
@@ -142,7 +142,7 @@ content:
                 label: 補足説明（任意）
                 type: string
           - name: pdf_items
-            label: 【配布プリント・PDF】ファイルをアップする項目
+            label: 【配布プリント・PDF】PDFファイルをドラッグ＆ドロップ
             type: object
             list:
               collapsible:
@@ -161,8 +161,8 @@ content:
                 label: 補足説明（任意）
                 type: string
               - name: file
-                label: PDFやファイルを選択
-                type: file
+                label: PDFやプリントファイルをここにドラッグ＆ドロップ
+                type: image
           - name: code_items
             label: 【サンプルコード】生徒がコピーして使うプログラム文
             type: object
@@ -218,7 +218,7 @@ content:
             label: この時間の進め方・指示メモ（任意）
             type: text
           - name: image_items
-            label: 【見本画像・板書写真】JPG/PNG画像をアップする項目
+            label: 【見本画像・板書写真】JPG/PNG画像をドラッグ＆ドロップ
             type: object
             list:
               collapsible:
@@ -233,10 +233,10 @@ content:
                 label: 補足説明（任意）
                 type: string
               - name: image_file
-                label: 画像ファイル（.jpg / .png）を選択
+                label: 画像ファイル（.jpg / .png）をドラッグ＆ドロップ
                 type: image
           - name: app_items
-            label: 【自作HTMLアプリ】.htmlファイルをアップする項目
+            label: 【自作HTMLアプリ】.htmlファイルをドラッグ＆ドロップ
             type: object
             list:
               collapsible:
@@ -255,8 +255,8 @@ content:
                 label: 生徒向けの説明文（任意）
                 type: string
               - name: html_file
-                label: HTMLファイル（.html）を選択
-                type: file
+                label: HTMLファイル（.html）をドラッグ＆ドロップ
+                type: image
           - name: web_items
             label: 【外部リンク・動画・提出URL】URLを貼る項目
             type: object
@@ -286,7 +286,7 @@ content:
                 label: 補足説明（任意）
                 type: string
           - name: pdf_items
-            label: 【配布プリント・PDF】ファイルをアップする項目
+            label: 【配布プリント・PDF】PDFファイルをドラッグ＆ドロップ
             type: object
             list:
               collapsible:
@@ -305,8 +305,8 @@ content:
                 label: 補足説明（任意）
                 type: string
               - name: file
-                label: PDFやファイルを選択
-                type: file
+                label: PDFやプリントファイルをここにドラッグ＆ドロップ
+                type: image
           - name: code_items
             label: 【サンプルコード】生徒がコピーして使うプログラム文
             type: object
@@ -362,7 +362,7 @@ content:
             label: この時間の進め方・指示メモ（任意）
             type: text
           - name: image_items
-            label: 【見本画像・板書写真】JPG/PNG画像をアップする項目
+            label: 【見本画像・板書写真】JPG/PNG画像をドラッグ＆ドロップ
             type: object
             list:
               collapsible:
@@ -377,10 +377,10 @@ content:
                 label: 補足説明（任意）
                 type: string
               - name: image_file
-                label: 画像ファイル（.jpg / .png）を選択
+                label: 画像ファイル（.jpg / .png）をドラッグ＆ドロップ
                 type: image
           - name: app_items
-            label: 【自作HTMLアプリ】.htmlファイルをアップする項目
+            label: 【自作HTMLアプリ】.htmlファイルをドラッグ＆ドロップ
             type: object
             list:
               collapsible:
@@ -399,8 +399,8 @@ content:
                 label: 生徒向けの説明文（任意）
                 type: string
               - name: html_file
-                label: HTMLファイル（.html）を選択
-                type: file
+                label: HTMLファイル（.html）をドラッグ＆ドロップ
+                type: image
           - name: web_items
             label: 【外部リンク・動画・提出URL】URLを貼る項目
             type: object
@@ -430,7 +430,7 @@ content:
                 label: 補足説明（任意）
                 type: string
           - name: pdf_items
-            label: 【配布プリント・PDF】ファイルをアップする項目
+            label: 【配布プリント・PDF】PDFファイルをドラッグ＆ドロップ
             type: object
             list:
               collapsible:
@@ -449,8 +449,8 @@ content:
                 label: 補足説明（任意）
                 type: string
               - name: file
-                label: PDFやファイルを選択
-                type: file
+                label: PDFやプリントファイルをここにドラッグ＆ドロップ
+                type: image
           - name: code_items
             label: 【サンプルコード】生徒がコピーして使うプログラム文
             type: object
@@ -506,7 +506,7 @@ content:
             label: 使い方・メモ（任意）
             type: text
           - name: image_items
-            label: 【見本画像・板書写真】JPG/PNG画像をアップする項目
+            label: 【見本画像・板書写真】JPG/PNG画像をドラッグ＆ドロップ
             type: object
             list:
               collapsible:
@@ -521,10 +521,10 @@ content:
                 label: 補足説明（任意）
                 type: string
               - name: image_file
-                label: 画像ファイル（.jpg / .png）を選択
+                label: 画像ファイル（.jpg / .png）をドラッグ＆ドロップ
                 type: image
           - name: app_items
-            label: 【自作HTMLアプリ】.htmlファイルをアップする項目
+            label: 【自作HTMLアプリ】.htmlファイルをドラッグ＆ドロップ
             type: object
             list:
               collapsible:
@@ -543,8 +543,8 @@ content:
                 label: 生徒向けの説明文（任意）
                 type: string
               - name: html_file
-                label: HTMLファイル（.html）を選択
-                type: file
+                label: HTMLファイル（.html）をドラッグ＆ドロップ
+                type: image
           - name: web_items
             label: 【外部リンク・動画・提出URL】URLを貼る項目
             type: object
@@ -574,7 +574,7 @@ content:
                 label: 補足説明（任意）
                 type: string
           - name: pdf_items
-            label: 【配布プリント・PDF】ファイルをアップする項目
+            label: 【配布プリント・PDF】PDFファイルをドラッグ＆ドロップ
             type: object
             list:
               collapsible:
@@ -593,8 +593,8 @@ content:
                 label: 補足説明（任意）
                 type: string
               - name: file
-                label: PDFやファイルを選択
-                type: file
+                label: PDFやプリントファイルをここにドラッグ＆ドロップ
+                type: image
           - name: code_items
             label: 【サンプルコード】生徒がコピーして使うプログラム文
             type: object
