@@ -126,6 +126,19 @@
           "title": "プリント"
         }
       ]
+    },
+    {
+      "is_hidden": false,
+      "is_done": false,
+      "zone_title": "電気エネルギーの仕組みと節電を学ぼう",
+      "field": "エネルギー変換の技術",
+      "web_items": [
+        {
+          "kind": "学習サイト・アプリ",
+          "title": "学習サイト",
+          "url": "https://y05248266-create.github.io/setudentoku-rucyoisu/"
+        }
+      ]
     }
   ]
 }
