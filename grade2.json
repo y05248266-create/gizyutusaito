@@ -2,6 +2,7 @@
   "zones": [
     {
       "is_hidden": false,
+      "is_done": true,
       "zone_title": "電気機器の安全な使用と保守点検をマスターしよう",
       "field": "エネルギー変換の技術",
       "web_items": [
@@ -21,6 +22,7 @@
     },
     {
       "is_hidden": false,
+      "is_done": false,
       "zone_title": "あんしんライトの部品を知ろう",
       "field": "エネルギー変換の技術",
       "web_items": [
@@ -40,6 +42,7 @@
     },
     {
       "is_hidden": false,
+      "is_done": false,
       "zone_title": "あんしんライトのはんだづけと組み立てをしよう",
       "field": "エネルギー変換の技術",
       "web_items": [
@@ -59,6 +62,7 @@
     },
     {
       "is_hidden": false,
+      "is_done": false,
       "zone_title": "エネルギー変換かるたでまとめ・復習",
       "field": "エネルギー変換の技術",
       "instruction": "これは学習なので、かるたに積極的に参加しましょう",
@@ -70,7 +74,10 @@
         }
       ],
       "pdf_items": [
-        {}
+        {
+          "badge": "プリント",
+          "title": "プリント"
+        }
       ]
     }
   ]
