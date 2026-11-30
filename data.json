@@ -25,6 +25,13 @@
               "title": "学習サイト＋保守点検パトロール",
               "url": "https://y05248266-create.github.io/denkikinohosyutennken/"
             }
+          ],
+          "pdf_items": [
+            {
+              "badge": "プリント",
+              "title": "プリント",
+              "file": "materials/電気保守点検.pdf"
+            }
           ]
         },
         {
@@ -36,6 +43,13 @@
               "kind": "学習サイト・アプリ",
               "title": "学習サイト",
               "url": "https://y05248266-create.github.io/ansinraito1/"
+            }
+          ],
+          "pdf_items": [
+            {
+              "badge": "プリント",
+              "title": "プリント",
+              "file": "materials/1★電気部品(LEDあり)と機械部品　あんしんライト-1.pdf"
             }
           ]
         }
