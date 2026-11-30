@@ -45,6 +45,27 @@
       "is_done": false,
       "zone_title": "あんしんライトのはんだづけと組み立てをしよう",
       "field": "エネルギー変換の技術",
+      "image_items": [
+        {
+          "title": "入れこみ見本画像表",
+          "image_file": "materials/IMG_0138.jpg"
+        },
+        {
+          "title": "入れこみ見本画像裏",
+          "description": "きちんと針がね(リード線)折ることが大切",
+          "image_file": "materials/IMG_0139.jpg"
+        },
+        {
+          "title": "コードつなげ方見本画像",
+          "description": "はんだづけ終了したら",
+          "image_file": "materials/IMG_0163.jpg"
+        },
+        {
+          "title": "ねじ取りつけるとき見本画像",
+          "description": "USBがきちんと穴から見えるまでコードをきれいにして抑え込む",
+          "image_file": "materials/IMG_0164.jpg"
+        }
+      ],
       "web_items": [
         {
           "kind": "学習サイト・アプリ",
