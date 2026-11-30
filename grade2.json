@@ -24,6 +24,13 @@
           "title": "学習サイト",
           "url": "https://y05248266-create.github.io/hatuden3/"
         }
+      ],
+      "pdf_items": [
+        {
+          "badge": "プリント",
+          "title": "プリント",
+          "file": "materials/★電力バランスゲーム　送電あり.pdf"
+        }
       ]
     },
     {
