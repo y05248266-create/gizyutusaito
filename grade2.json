@@ -159,6 +159,19 @@
           "title": "プリント"
         }
       ]
+    },
+    {
+      "is_hidden": false,
+      "is_done": false,
+      "zone_title": "エネルギー変換の技術と資源について理解しよう",
+      "field": "エネルギー変換の技術",
+      "web_items": [
+        {
+          "kind": "学習サイト・アプリ",
+          "title": "学習サイト",
+          "url": "https://y05248266-create.github.io/enerugi-hennkan/"
+        }
+      ]
     }
   ]
 }
