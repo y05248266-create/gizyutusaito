@@ -17,6 +17,18 @@
       "zones": [
         {
           "zone_number": "2年「1」",
+          "zone_title": "電気機器の安全な使用と保守点検をマスターしよう",
+          "field": "エネルギー変換の技術",
+          "web_items": [
+            {
+              "kind": "学習サイト・アプリ",
+              "title": "学習サイト＋保守点検パトロール",
+              "url": "https://y05248266-create.github.io/denkikinohosyutennken/"
+            }
+          ]
+        },
+        {
+          "zone_number": "2年「1」",
           "zone_title": "あんしんライトの部品を知ろう",
           "field": "エネルギー変換の技術",
           "web_items": [
