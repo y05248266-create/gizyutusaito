@@ -1,7 +1,7 @@
 media:
   input: materials
   output: materials
-
+  label: 📂 教材ファイル倉庫（PDF・画像・HTMLをまとめてドロップ）
 content:
   - name: common_settings
     label: 0. 共通設定・連絡事項
