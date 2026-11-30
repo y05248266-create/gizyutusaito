@@ -39,12 +39,12 @@ content:
             type: text
 
   - name: grade1
-    label: 1. 1年生の授業
+    label: 1. １年生の授業
     type: file
     path: grade1.json
     fields:
       - name: zones
-        label: 1年生の授業ゾーン一覧（公開中のものが上から 1, 2, 3... になります）
+        label: １年生の授業ゾーン一覧（公開中のものが上から 1, 2, 3... になります）
         type: object
         list:
           collapsible:
