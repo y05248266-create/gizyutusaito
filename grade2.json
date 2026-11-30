@@ -56,6 +56,19 @@
           "file": "materials/2★はんだづけと組み立て あんしんライト.pdf"
         }
       ]
+    },
+    {
+      "is_hidden": false,
+      "zone_title": "エネルギー変換かるたでまとめ・復習",
+      "field": "エネルギー変換の技術",
+      "instruction": "これは学習なので、かるたに積極的に参加しましょう",
+      "web_items": [
+        {
+          "kind": "学習サイト・アプリ",
+          "title": "学習サイト",
+          "url": "https://y05248266-create.github.io/enerugi-hennkankaruta/"
+        }
+      ]
     }
   ]
 }
