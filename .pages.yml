@@ -3,8 +3,8 @@ media:
   output: materials
 
 content:
-  - name: tech_portal
-    label: 技術科ポータル管理（連絡事項・学年別番号ゾーン編集）
+  - name: common_settings
+    label: 0. 共通設定・連絡事項
     type: file
     path: data.json
     fields:
@@ -12,18 +12,21 @@ content:
         label: 閲覧パスワード（空欄にするとパスワードなしで公開）
         type: string
       - name: site_title
-        label: サイトタイトル（例：〇〇中学校 技術科ポータル）
+        label: サイトタイトル
         type: string
       - name: site_subtitle
-        label: サブタイトル（例：授業用プリント・学習サイト・動画まとめ）
+        label: サブタイトル
         type: string
       - name: notices
         label: 【一番上に表示】連絡事項・お知らせ
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.date} {fields.title}"
         fields:
           - name: date
-            label: 日付（例：11/27）
+            label: 日付（例：11/30）
             type: string
           - name: important
             label: 重要マークをつける
@@ -34,106 +37,535 @@ content:
           - name: body
             label: 連絡内容（任意）
             type: text
-      - name: grades
-        label: 学年・ツール別ページ（1年・2年・3年・その他・ツール）
+
+  - name: grade1
+    label: 1. 1年生の授業
+    type: file
+    path: grade1.json
+    fields:
+      - name: zones
+        label: 1年生の授業ゾーン一覧（公開中のものが上から 1, 2, 3... になります）
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.zone_title}（{fields.field}）"
         fields:
-          - name: grade_name
-            label: タブ名（例：1年、2年、3年、その他・ツール）
+          - name: is_hidden
+            label: 一時非表示（ONにすると下書きになり生徒の画面から隠れます）
+            type: boolean
+          - name: zone_title
+            label: ゾーン名・単元タイトル
             type: string
-          - name: zones
-            label: 授業ゾーン一覧（先生から指示された番号のゾーン）
+          - name: field
+            label: 分野
+            type: select
+            options:
+              values:
+                - 材料と加工の技術
+                - エネルギー変換の技術
+                - 生物育成の技術
+                - 情報の技術
+                - 共通・ガイダンス
+          - name: instruction
+            label: この時間の進め方・指示メモ（任意）
+            type: text
+          - name: image_items
+            label: 【見本画像・板書写真】JPG/PNG画像をアップする項目
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.title}"
             fields:
-              - name: zone_number
-                label: 番号・記号（例：①、②、1、2、★ など）
+              - name: title
+                label: 画像のタイトル（例：完成見本、回路図、今日の板書）
                 type: string
-              - name: zone_title
-                label: ゾーン名・単元タイトル（例：2進数と情報量の仕組み）
+              - name: description
+                label: 補足説明（任意）
                 type: string
-              - name: field
-                label: 分野（選択してください）
+              - name: image_file
+                label: 画像ファイル（.jpg / .png）を選択
+                type: image
+          - name: app_items
+            label: 【自作HTMLアプリ】.htmlファイルをアップする項目
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.title}"
+            fields:
+              - name: badge
+                label: ラベル（例：自作シミュレーター、確認クイズ）
+                type: string
+              - name: title
+                label: アプリのタイトル
+                type: string
+              - name: description
+                label: 生徒向けの説明文（任意）
+                type: string
+              - name: html_file
+                label: HTMLファイル（.html）を選択
+                type: file
+          - name: web_items
+            label: 【外部リンク・動画・提出URL】URLを貼る項目
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.title}"
+            fields:
+              - name: kind
+                label: 種類を選択
                 type: select
                 options:
                   values:
-                    - 材料と加工の技術
-                    - エネルギー変換の技術
-                    - 生物育成の技術
-                    - 情報の技術
-                    - 共通・ガイダンス
-              - name: instruction
-                label: この時間の進め方・指示メモ（任意）
+                    - 学習サイト・アプリ
+                    - 解説動画
+                    - 課題提出・アンケート
+                    - 参考ページ
+              - name: title
+                label: 表示タイトル
+                type: string
+              - name: url
+                label: URL（https://...）
+                type: string
+              - name: description
+                label: 補足説明（任意）
+                type: string
+          - name: pdf_items
+            label: 【配布プリント・PDF】ファイルをアップする項目
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.title}"
+            fields:
+              - name: badge
+                label: ラベル（例：ワークシート、解説プリント、設計図）
+                type: string
+              - name: title
+                label: プリント名
+                type: string
+              - name: description
+                label: 補足説明（任意）
+                type: string
+              - name: file
+                label: PDFやファイルを選択
+                type: file
+          - name: code_items
+            label: 【サンプルコード】生徒がコピーして使うプログラム文
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.title}"
+            fields:
+              - name: language
+                label: 言語（例：Python / JavaScript / HTML）
+                type: string
+              - name: title
+                label: コードのタイトル
+                type: string
+              - name: code
+                label: プログラムコード本体
                 type: text
-              - name: app_items
-                label: 【自作HTMLアプリ】.htmlファイルをアップする項目
-                type: object
-                list: true
-                fields:
-                  - name: badge
-                    label: ラベル（例：自作シミュレーター、確認クイズ、実習アプリ）
-                    type: string
-                  - name: title
-                    label: アプリのタイトル
-                    type: string
-                  - name: description
-                    label: 生徒向けの説明文（任意）
-                    type: string
-                  - name: html_file
-                    label: HTMLファイル（.html）を選択（ドラッグ＆ドロップ可）
-                    type: file
-              - name: web_items
-                label: 【外部リンク・動画・提出URL】URLを貼る項目
-                type: object
-                list: true
-                fields:
-                  - name: kind
-                    label: 種類を選択
-                    type: select
-                    options:
-                      values:
-                        - 学習サイト・アプリ
-                        - 解説動画
-                        - 課題提出・アンケート
-                        - 参考ページ
-                  - name: title
-                    label: 表示タイトル
-                    type: string
-                  - name: url
-                    label: URL（https://...）
-                    type: string
-                  - name: description
-                    label: 補足説明（任意）
-                    type: string
-              - name: pdf_items
-                label: 【配布プリント・PDF】ファイルをアップする項目
-                type: object
-                list: true
-                fields:
-                  - name: badge
-                    label: ラベル（例：ワークシート、解説プリント、設計図）
-                    type: string
-                  - name: title
-                    label: プリント名
-                    type: string
-                  - name: description
-                    label: 補足説明（任意）
-                    type: string
-                  - name: file
-                    label: PDFやファイルを選択（ドラッグ＆ドロップ可）
-                    type: file
-              - name: code_items
-                label: 【サンプルコード】生徒がコピーして使うプログラム文
-                type: object
-                list: true
-                fields:
-                  - name: language
-                    label: 言語（例：Python / JavaScript / HTML）
-                    type: string
-                  - name: title
-                    label: コードのタイトル
-                    type: string
-                  - name: code
-                    label: プログラムコード本体
-                    type: text
+
+  - name: grade2
+    label: 2. 2年生の授業
+    type: file
+    path: grade2.json
+    fields:
+      - name: zones
+        label: 2年生の授業ゾーン一覧（公開中のものが上から 1, 2, 3... になります）
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.zone_title}（{fields.field}）"
+        fields:
+          - name: is_hidden
+            label: 一時非表示（ONにすると下書きになり生徒の画面から隠れます）
+            type: boolean
+          - name: zone_title
+            label: ゾーン名・単元タイトル
+            type: string
+          - name: field
+            label: 分野
+            type: select
+            options:
+              values:
+                - 材料と加工の技術
+                - エネルギー変換の技術
+                - 生物育成の技術
+                - 情報の技術
+                - 共通・ガイダンス
+          - name: instruction
+            label: この時間の進め方・指示メモ（任意）
+            type: text
+          - name: image_items
+            label: 【見本画像・板書写真】JPG/PNG画像をアップする項目
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.title}"
+            fields:
+              - name: title
+                label: 画像のタイトル
+                type: string
+              - name: description
+                label: 補足説明（任意）
+                type: string
+              - name: image_file
+                label: 画像ファイル（.jpg / .png）を選択
+                type: image
+          - name: app_items
+            label: 【自作HTMLアプリ】.htmlファイルをアップする項目
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.title}"
+            fields:
+              - name: badge
+                label: ラベル
+                type: string
+              - name: title
+                label: アプリのタイトル
+                type: string
+              - name: description
+                label: 生徒向けの説明文（任意）
+                type: string
+              - name: html_file
+                label: HTMLファイル（.html）を選択
+                type: file
+          - name: web_items
+            label: 【外部リンク・動画・提出URL】URLを貼る項目
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.title}"
+            fields:
+              - name: kind
+                label: 種類を選択
+                type: select
+                options:
+                  values:
+                    - 学習サイト・アプリ
+                    - 解説動画
+                    - 課題提出・アンケート
+                    - 参考ページ
+              - name: title
+                label: 表示タイトル
+                type: string
+              - name: url
+                label: URL（https://...）
+                type: string
+              - name: description
+                label: 補足説明（任意）
+                type: string
+          - name: pdf_items
+            label: 【配布プリント・PDF】ファイルをアップする項目
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.title}"
+            fields:
+              - name: badge
+                label: ラベル
+                type: string
+              - name: title
+                label: プリント名
+                type: string
+              - name: description
+                label: 補足説明（任意）
+                type: string
+              - name: file
+                label: PDFやファイルを選択
+                type: file
+          - name: code_items
+            label: 【サンプルコード】生徒がコピーして使うプログラム文
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.title}"
+            fields:
+              - name: language
+                label: 言語
+                type: string
+              - name: title
+                label: コードのタイトル
+                type: string
+              - name: code
+                label: プログラムコード本体
+                type: text
+
+  - name: grade3
+    label: 3. 3年生の授業
+    type: file
+    path: grade3.json
+    fields:
+      - name: zones
+        label: 3年生の授業ゾーン一覧（公開中のものが上から 1, 2, 3... になります）
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.zone_title}（{fields.field}）"
+        fields:
+          - name: is_hidden
+            label: 一時非表示（ONにすると下書きになり生徒の画面から隠れます）
+            type: boolean
+          - name: zone_title
+            label: ゾーン名・単元タイトル
+            type: string
+          - name: field
+            label: 分野
+            type: select
+            options:
+              values:
+                - 材料と加工の技術
+                - エネルギー変換の技術
+                - 生物育成の技術
+                - 情報の技術
+                - 共通・ガイダンス
+          - name: instruction
+            label: この時間の進め方・指示メモ（任意）
+            type: text
+          - name: image_items
+            label: 【見本画像・板書写真】JPG/PNG画像をアップする項目
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.title}"
+            fields:
+              - name: title
+                label: 画像のタイトル
+                type: string
+              - name: description
+                label: 補足説明（任意）
+                type: string
+              - name: image_file
+                label: 画像ファイル（.jpg / .png）を選択
+                type: image
+          - name: app_items
+            label: 【自作HTMLアプリ】.htmlファイルをアップする項目
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.title}"
+            fields:
+              - name: badge
+                label: ラベル
+                type: string
+              - name: title
+                label: アプリのタイトル
+                type: string
+              - name: description
+                label: 生徒向けの説明文（任意）
+                type: string
+              - name: html_file
+                label: HTMLファイル（.html）を選択
+                type: file
+          - name: web_items
+            label: 【外部リンク・動画・提出URL】URLを貼る項目
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.title}"
+            fields:
+              - name: kind
+                label: 種類を選択
+                type: select
+                options:
+                  values:
+                    - 学習サイト・アプリ
+                    - 解説動画
+                    - 課題提出・アンケート
+                    - 参考ページ
+              - name: title
+                label: 表示タイトル
+                type: string
+              - name: url
+                label: URL（https://...）
+                type: string
+              - name: description
+                label: 補足説明（任意）
+                type: string
+          - name: pdf_items
+            label: 【配布プリント・PDF】ファイルをアップする項目
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.title}"
+            fields:
+              - name: badge
+                label: ラベル
+                type: string
+              - name: title
+                label: プリント名
+                type: string
+              - name: description
+                label: 補足説明（任意）
+                type: string
+              - name: file
+                label: PDFやファイルを選択
+                type: file
+          - name: code_items
+            label: 【サンプルコード】生徒がコピーして使うプログラム文
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.title}"
+            fields:
+              - name: language
+                label: 言語
+                type: string
+              - name: title
+                label: コードのタイトル
+                type: string
+              - name: code
+                label: プログラムコード本体
+                type: text
+
+  - name: tools
+    label: 4. その他・ツール
+    type: file
+    path: tools.json
+    fields:
+      - name: zones
+        label: その他・ツール一覧（公開中のものが上から 1, 2, 3... になります）
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.zone_title}（{fields.field}）"
+        fields:
+          - name: is_hidden
+            label: 一時非表示（ONにすると下書きになり生徒の画面から隠れます）
+            type: boolean
+          - name: zone_title
+            label: ゾーン名・ツールタイトル
+            type: string
+          - name: field
+            label: 分野
+            type: select
+            options:
+              values:
+                - 材料と加工の技術
+                - エネルギー変換の技術
+                - 生物育成の技術
+                - 情報の技術
+                - 共通・ガイダンス
+          - name: instruction
+            label: 使い方・メモ（任意）
+            type: text
+          - name: image_items
+            label: 【見本画像・板書写真】JPG/PNG画像をアップする項目
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.title}"
+            fields:
+              - name: title
+                label: 画像のタイトル
+                type: string
+              - name: description
+                label: 補足説明（任意）
+                type: string
+              - name: image_file
+                label: 画像ファイル（.jpg / .png）を選択
+                type: image
+          - name: app_items
+            label: 【自作HTMLアプリ】.htmlファイルをアップする項目
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.title}"
+            fields:
+              - name: badge
+                label: ラベル
+                type: string
+              - name: title
+                label: アプリのタイトル
+                type: string
+              - name: description
+                label: 生徒向けの説明文（任意）
+                type: string
+              - name: html_file
+                label: HTMLファイル（.html）を選択
+                type: file
+          - name: web_items
+            label: 【外部リンク・動画・提出URL】URLを貼る項目
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.title}"
+            fields:
+              - name: kind
+                label: 種類を選択
+                type: select
+                options:
+                  values:
+                    - 学習サイト・アプリ
+                    - 解説動画
+                    - 課題提出・アンケート
+                    - 参考ページ
+              - name: title
+                label: 表示タイトル
+                type: string
+              - name: url
+                label: URL（https://...）
+                type: string
+              - name: description
+                label: 補足説明（任意）
+                type: string
+          - name: pdf_items
+            label: 【配布プリント・PDF】ファイルをアップする項目
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.title}"
+            fields:
+              - name: badge
+                label: ラベル
+                type: string
+              - name: title
+                label: プリント名
+                type: string
+              - name: description
+                label: 補足説明（任意）
+                type: string
+              - name: file
+                label: PDFやファイルを選択
+                type: file
+          - name: code_items
+            label: 【サンプルコード】生徒がコピーして使うプログラム文
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.title}"
+            fields:
+              - name: language
+                label: 言語
+                type: string
+              - name: title
+                label: コードのタイトル
+                type: string
+              - name: code
+                label: プログラムコード本体
+                type: text
