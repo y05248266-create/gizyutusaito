@@ -27,6 +27,7 @@
       --border: #cbd5e1;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
       margin: 0;
@@ -235,12 +236,32 @@
     .notice-body { margin: 4px 0 0; font-size: 0.92rem; color: var(--text-sub); white-space: pre-wrap; }
 
     /* 2. 学年・ツールタブ */
+    .step-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 6px 4px;
+      flex-wrap: wrap;
+    }
     .step-label {
       font-size: 0.85rem;
       font-weight: bold;
       color: var(--text-sub);
-      margin: 0 0 6px 4px;
     }
+    .jump-done-btn {
+      font-size: 0.8rem;
+      font-weight: bold;
+      color: #475569;
+      background: #e2e8f0;
+      border: 1px solid #cbd5e1;
+      padding: 4px 11px;
+      border-radius: 999px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .jump-done-btn:hover { background: #cbd5e1; color: #0f172a; }
+
     .grade-tab-bar {
       display: flex;
       flex-wrap: wrap;
@@ -303,11 +324,64 @@
       border-radius: 12px;
       overflow: hidden;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      transition: opacity 0.2s;
     }
     .zone-card.is-expanded {
       border: 2px solid var(--primary);
       box-shadow: 0 4px 14px rgba(15, 118, 110, 0.1);
     }
+
+    /* 授業済みカード（薄く落ち着いた表示） */
+    .zone-card.is-done {
+      opacity: 0.65;
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+    .zone-card.is-done:hover,
+    .zone-card.is-done.is-expanded {
+      opacity: 1;
+    }
+    .zone-card.is-done .zone-header {
+      background: #f8fafc;
+    }
+    .zone-card.is-done .zone-num-badge {
+      background: #94a3b8;
+    }
+    .zone-card.is-done .zone-toggle-icon {
+      color: #475569;
+      background: #e2e8f0;
+    }
+    .done-badge {
+      display: inline-block;
+      background: #e2e8f0;
+      color: #475569;
+      font-size: 0.72rem;
+      font-weight: bold;
+      padding: 1px 7px;
+      border-radius: 4px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* 授業済みセクション区切り */
+    .done-section {
+      margin-top: 34px;
+      padding-top: 20px;
+      border-top: 2px dashed #cbd5e1;
+    }
+    .done-section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 0 4px;
+    }
+    .done-section-title {
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: #475569;
+    }
+
     .zone-header {
       padding: 15px 20px;
       background: #ffffff;
@@ -561,7 +635,7 @@
 
   <!-- メイン画面 -->
   <div id="app-content" style="display:none;">
-    <header>
+    <header id="page-top">
       <h1 id="site-title">読み込み中...</h1>
       <p id="site-subtitle"></p>
     </header>
@@ -574,15 +648,29 @@
       </div>
 
       <!-- 2. 学年・ツール選択タブ -->
-      <div class="step-label">▼ 1. 自分の学年を選んでください</div>
+      <div class="step-row">
+        <div class="step-label">▼ 1. 自分の学年を選んでください</div>
+      </div>
       <div class="grade-tab-bar" id="grade-tab-bar"></div>
 
       <!-- 分野絞り込み -->
       <div class="field-filter-bar" id="field-filter-bar" style="display:none;"></div>
 
-      <!-- 3. 番号ゾーン一覧 -->
-      <div class="step-label" id="zone-step-label">▼ 2. 先生から指示された「番号のゾーン」をタップして開いてください</div>
+      <!-- 3. 進行中の番号ゾーン一覧 -->
+      <div class="step-row" id="zone-step-row">
+        <div class="step-label">▼ 2. 先生から指示された「番号のゾーン」をタップして開いてください</div>
+        <a href="#done-zone-section" class="jump-done-btn" id="jump-done-btn" style="display:none;">📁 授業済みへ移動 ↓</a>
+      </div>
       <div class="zones-container" id="zones-container"></div>
+
+      <!-- 4. 授業済みゾーン一覧 -->
+      <div class="done-section" id="done-zone-section" style="display:none;">
+        <div class="done-section-header">
+          <div class="done-section-title" id="done-section-title">📁 授業済みの単元</div>
+          <a href="#page-top" class="jump-done-btn">▲ 一番上へ戻る</a>
+        </div>
+        <div class="zones-container" id="done-zones-container"></div>
+      </div>
     </main>
 
     <footer>
@@ -655,8 +743,6 @@
     .then(([common, g1, g2, g3, tools]) => {
       commonData = common;
       const loadedGrades = [g1, g2, g3, tools];
-
-      // 旧data.jsonにデータが残っていた場合の自動フォールバック互換
       const legacyGrades = common.grades || [];
 
       gradesList = GRADE_FILES.map((meta, idx) => {
@@ -787,8 +873,195 @@
       return 'theme-common';
     }
 
+    function createZoneCardElement(zone, autoNumber, isDone) {
+      const imageItems = (zone.image_items || []).filter(x => x && x.image_file);
+      const appItems = (zone.app_items || []).filter(x => x && x.html_file);
+      const webItems = (zone.web_items || []).filter(x => x && x.url);
+      const pdfItems = (zone.pdf_items || []).filter(x => x && x.file);
+      const codeItems = (zone.code_items || []).filter(x => x && x.code);
+      const totalCount = imageItems.length + appItems.length + webItems.length + pdfItems.length + codeItems.length;
+
+      const card = document.createElement('div');
+      card.className = 'zone-card' + (isDone ? ' is-done' : '');
+
+      const fieldHtml = zone.field
+        ? `<span class="zone-field-tag ${getFieldThemeClass(zone.field)}">${escapeHtml(zone.field)}</span>`
+        : '';
+      const doneTagHtml = isDone ? `<span class="done-badge">授業済み</span>` : '';
+
+      const header = document.createElement('div');
+      header.className = 'zone-header';
+      header.innerHTML = `
+        <div class="zone-left">
+          <div class="zone-num-badge">${autoNumber}</div>
+          <div class="zone-title-area">
+            ${fieldHtml}${doneTagHtml}
+            <h3 class="zone-title">${escapeHtml((zone.zone_title || '').trim() || '授業ゾーン')}</h3>
+            <div class="zone-count-info">教材・画像・資料：${totalCount}件</div>
+          </div>
+        </div>
+        <div class="zone-toggle-icon">▼ 開く</div>
+      `;
+
+      const body = document.createElement('div');
+      body.className = 'zone-body';
+
+      if (zone.instruction) {
+        const inst = document.createElement('div');
+        inst.className = 'zone-instruction';
+        inst.textContent = zone.instruction;
+        body.appendChild(inst);
+      }
+
+      // 見本画像・板書写真グリッド
+      if (imageItems.length > 0) {
+        const imgGrid = document.createElement('div');
+        imgGrid.className = 'image-grid';
+        imageItems.forEach(item => {
+          const imgCard = document.createElement('div');
+          imgCard.className = 'img-card';
+          const titleText = (item.title || '').trim() || '見本画像';
+          const descHtml = item.description ? `<div class="img-card-desc">${escapeHtml(item.description)}</div>` : '';
+          imgCard.innerHTML = `
+            <img src="${escapeHtml(item.image_file)}" alt="${escapeHtml(titleText)}" loading="lazy">
+            <div class="img-card-body">
+              <div class="img-card-title">🖼️ ${escapeHtml(titleText)}</div>
+              ${descHtml}
+            </div>
+          `;
+          imgCard.addEventListener('click', () => {
+            openImageModal(titleText, item.image_file);
+          });
+          imgGrid.appendChild(imgCard);
+        });
+        body.appendChild(imgGrid);
+      }
+
+      const resList = document.createElement('div');
+      resList.className = 'resource-list';
+
+      // 0. 自作HTMLアプリ
+      appItems.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'res-card app-card';
+        const badge = (item.badge || '').trim() || '自作HTMLアプリ';
+        const titleText = (item.title || '').trim() || '学習アプリ';
+        const descHtml = item.description ? `<div class="res-desc">${escapeHtml(item.description)}</div>` : '';
+        div.innerHTML = `
+          <div class="res-info">
+            <span class="res-badge kind-app">${escapeHtml(badge)}</span>
+            <div class="res-title">${escapeHtml(titleText)}</div>
+            ${descHtml}
+          </div>
+          <button type="button" class="res-btn btn-app">アプリを起動 ▶</button>
+        `;
+        div.addEventListener('click', () => {
+          openHtmlAppFile(titleText, item.html_file);
+        });
+        resList.appendChild(div);
+      });
+
+      // 1. 外部リンク・動画・提出URL
+      webItems.forEach(item => {
+        const a = document.createElement('a');
+        a.className = 'res-card';
+        a.href = item.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+
+        let kindClass = 'kind-web';
+        let btnClass = 'btn-web';
+        let btnText = 'サイトを開く ↗';
+        let defaultTitle = '学習サイト';
+
+        if (item.kind === '解説動画') {
+          kindClass = 'kind-video';
+          btnClass = 'btn-video';
+          btnText = '動画を見る ▶';
+          defaultTitle = '解説動画';
+        } else if (item.kind === '課題提出・アンケート') {
+          kindClass = 'kind-submit';
+          btnClass = 'btn-submit';
+          btnText = '提出画面へ ↗';
+          defaultTitle = '課題提出';
+        }
+
+        const titleText = (item.title || '').trim() || defaultTitle;
+        const descHtml = item.description ? `<div class="res-desc">${escapeHtml(item.description)}</div>` : '';
+        a.innerHTML = `
+          <div class="res-info">
+            <span class="res-badge ${kindClass}">${escapeHtml(item.kind || '学習サイト・アプリ')}</span>
+            <div class="res-title">${escapeHtml(titleText)}</div>
+            ${descHtml}
+          </div>
+          <div class="res-btn ${btnClass}">${btnText}</div>
+        `;
+        resList.appendChild(a);
+      });
+
+      // 2. 配布プリント・PDF
+      pdfItems.forEach(item => {
+        const a = document.createElement('a');
+        a.className = 'res-card';
+        a.href = item.file;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+
+        const label = (item.badge || '').trim() || 'プリント';
+        const titleText = (item.title || '').trim() || 'プリント';
+        const descHtml = item.description ? `<div class="res-desc">${escapeHtml(item.description)}</div>` : '';
+        a.innerHTML = `
+          <div class="res-info">
+            <span class="res-badge kind-pdf">${escapeHtml(label)}</span>
+            <div class="res-title">${escapeHtml(titleText)}</div>
+            ${descHtml}
+          </div>
+          <div class="res-btn btn-pdf">プリントを開く</div>
+        `;
+        resList.appendChild(a);
+      });
+
+      // 3. サンプルコード
+      codeItems.forEach(item => {
+        const codeBox = document.createElement('div');
+        codeBox.className = 'code-card';
+        const langHtml = item.language ? `<span class="code-lang">${escapeHtml(item.language)}</span>` : '';
+        const titleText = (item.title || '').trim() || 'サンプルコード';
+        codeBox.innerHTML = `
+          <div class="code-header">
+            <div>${langHtml}<strong>${escapeHtml(titleText)}</strong></div>
+            <button class="copy-btn">コピー</button>
+          </div>
+          <pre><code>${escapeHtml(item.code)}</code></pre>
+        `;
+        const copyBtn = codeBox.querySelector('.copy-btn');
+        copyBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          navigator.clipboard.writeText(item.code).then(() => {
+            copyBtn.textContent = 'コピー完了！';
+            setTimeout(() => { copyBtn.textContent = 'コピー'; }, 2000);
+          });
+        });
+        resList.appendChild(codeBox);
+      });
+
+      if (totalCount === 0) {
+        resList.innerHTML = '<p class="empty-msg">このゾーンにはまだ教材が登録されていません。</p>';
+      }
+
+      body.appendChild(resList);
+
+      header.addEventListener('click', () => {
+        const isOpen = card.classList.toggle('is-expanded');
+        header.querySelector('.zone-toggle-icon').textContent = isOpen ? '▲ 閉じる' : '▼ 開く';
+      });
+
+      card.appendChild(header);
+      card.appendChild(body);
+      return card;
+    }
+
     function renderGradeZones(grade) {
-      // 「一時非表示（is_hidden）」がONのものは生徒の画面から除外し、公開中のものだけで番号を振る
       const visibleZones = (grade.zones || []).filter(z => z && !z.is_hidden);
 
       const numberedZones = visibleZones.map((z, idx) => ({
@@ -818,197 +1091,45 @@
         });
       }
 
-      // 番号ゾーン描画
-      const container = document.getElementById('zones-container');
-      container.innerHTML = '';
-
       const filteredZones = selectedField === 'すべて'
         ? numberedZones
         : numberedZones.filter(item => item.zone.field === selectedField);
 
-      if (filteredZones.length === 0) {
+      // 「進行中」と「授業済み（is_done: true）」に自動分離
+      const activeZones = filteredZones.filter(item => !item.zone.is_done);
+      const doneZones = filteredZones.filter(item => item.zone.is_done);
+
+      // 上半分：進行中の単元
+      const container = document.getElementById('zones-container');
+      container.innerHTML = '';
+
+      if (activeZones.length === 0 && doneZones.length === 0) {
         container.innerHTML = '<p class="empty-msg">現在公開されている項目はありません。</p>';
-        return;
+      } else if (activeZones.length === 0) {
+        container.innerHTML = '<p class="empty-msg">進行中の単元はありません（すべて下の「授業済みの単元」に入っています）。</p>';
+      } else {
+        activeZones.forEach(({ zone, autoNumber }) => {
+          container.appendChild(createZoneCardElement(zone, autoNumber, false));
+        });
       }
 
-      filteredZones.forEach(({ zone, autoNumber }) => {
-        const imageItems = (zone.image_items || []).filter(x => x && x.image_file);
-        const appItems = (zone.app_items || []).filter(x => x && x.html_file);
-        const webItems = (zone.web_items || []).filter(x => x && x.url);
-        const pdfItems = (zone.pdf_items || []).filter(x => x && x.file);
-        const codeItems = (zone.code_items || []).filter(x => x && x.code);
-        const totalCount = imageItems.length + appItems.length + webItems.length + pdfItems.length + codeItems.length;
+      // 下半分：授業済みの単元
+      const doneSection = document.getElementById('done-zone-section');
+      const doneContainer = document.getElementById('done-zones-container');
+      const jumpDoneBtn = document.getElementById('jump-done-btn');
+      doneContainer.innerHTML = '';
 
-        const card = document.createElement('div');
-        card.className = 'zone-card';
-
-        const fieldHtml = zone.field
-          ? `<span class="zone-field-tag ${getFieldThemeClass(zone.field)}">${escapeHtml(zone.field)}</span>`
-          : '';
-
-        const header = document.createElement('div');
-        header.className = 'zone-header';
-        header.innerHTML = `
-          <div class="zone-left">
-            <div class="zone-num-badge">${autoNumber}</div>
-            <div class="zone-title-area">
-              ${fieldHtml}
-              <h3 class="zone-title">${escapeHtml(zone.zone_title || '授業ゾーン')}</h3>
-              <div class="zone-count-info">教材・画像・資料：${totalCount}件</div>
-            </div>
-          </div>
-          <div class="zone-toggle-icon">▼ 開く</div>
-        `;
-
-        const body = document.createElement('div');
-        body.className = 'zone-body';
-
-        if (zone.instruction) {
-          const inst = document.createElement('div');
-          inst.className = 'zone-instruction';
-          inst.textContent = zone.instruction;
-          body.appendChild(inst);
-        }
-
-        // 見本画像・板書写真グリッド
-        if (imageItems.length > 0) {
-          const imgGrid = document.createElement('div');
-          imgGrid.className = 'image-grid';
-          imageItems.forEach(item => {
-            const imgCard = document.createElement('div');
-            imgCard.className = 'img-card';
-            const descHtml = item.description ? `<div class="img-card-desc">${escapeHtml(item.description)}</div>` : '';
-            imgCard.innerHTML = `
-              <img src="${escapeHtml(item.image_file)}" alt="${escapeHtml(item.title || '見本画像')}" loading="lazy">
-              <div class="img-card-body">
-                <div class="img-card-title">🖼️ ${escapeHtml(item.title || '見本画像')}</div>
-                ${descHtml}
-              </div>
-            `;
-            imgCard.addEventListener('click', () => {
-              openImageModal(item.title || '見本画像', item.image_file);
-            });
-            imgGrid.appendChild(imgCard);
-          });
-          body.appendChild(imgGrid);
-        }
-
-        const resList = document.createElement('div');
-        resList.className = 'resource-list';
-
-        // 0. 自作HTMLアプリ
-        appItems.forEach(item => {
-          const div = document.createElement('div');
-          div.className = 'res-card app-card';
-          const badge = item.badge || '自作HTMLアプリ';
-          const descHtml = item.description ? `<div class="res-desc">${escapeHtml(item.description)}</div>` : '';
-          div.innerHTML = `
-            <div class="res-info">
-              <span class="res-badge kind-app">${escapeHtml(badge)}</span>
-              <div class="res-title">${escapeHtml(item.title || '学習アプリ')}</div>
-              ${descHtml}
-            </div>
-            <button type="button" class="res-btn btn-app">アプリを起動 ▶</button>
-          `;
-          div.addEventListener('click', () => {
-            openHtmlAppFile(item.title || '学習アプリ', item.html_file);
-          });
-          resList.appendChild(div);
+      if (doneZones.length === 0) {
+        doneSection.style.display = 'none';
+        jumpDoneBtn.style.display = 'none';
+      } else {
+        doneSection.style.display = 'block';
+        jumpDoneBtn.style.display = 'inline-block';
+        document.getElementById('done-section-title').textContent = `📁 授業済みの単元（${doneZones.length}件・復習用）`;
+        doneZones.forEach(({ zone, autoNumber }) => {
+          doneContainer.appendChild(createZoneCardElement(zone, autoNumber, true));
         });
-
-        // 1. 外部リンク・動画・提出URL
-        webItems.forEach(item => {
-          const a = document.createElement('a');
-          a.className = 'res-card';
-          a.href = item.url;
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
-
-          let kindClass = 'kind-web';
-          let btnClass = 'btn-web';
-          let btnText = 'サイトを開く ↗';
-
-          if (item.kind === '解説動画') {
-            kindClass = 'kind-video';
-            btnClass = 'btn-video';
-            btnText = '動画を見る ▶';
-          } else if (item.kind === '課題提出・アンケート') {
-            kindClass = 'kind-submit';
-            btnClass = 'btn-submit';
-            btnText = '提出画面へ ↗';
-          }
-
-          const descHtml = item.description ? `<div class="res-desc">${escapeHtml(item.description)}</div>` : '';
-          a.innerHTML = `
-            <div class="res-info">
-              <span class="res-badge ${kindClass}">${escapeHtml(item.kind || 'Webリンク')}</span>
-              <div class="res-title">${escapeHtml(item.title || item.url)}</div>
-              ${descHtml}
-            </div>
-            <div class="res-btn ${btnClass}">${btnText}</div>
-          `;
-          resList.appendChild(a);
-        });
-
-        // 2. 配布プリント・PDF
-        pdfItems.forEach(item => {
-          const a = document.createElement('a');
-          a.className = 'res-card';
-          a.href = item.file;
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
-
-          const label = item.badge || 'PDFプリント';
-          const descHtml = item.description ? `<div class="res-desc">${escapeHtml(item.description)}</div>` : '';
-          a.innerHTML = `
-            <div class="res-info">
-              <span class="res-badge kind-pdf">${escapeHtml(label)}</span>
-              <div class="res-title">${escapeHtml(item.title || item.file)}</div>
-              ${descHtml}
-            </div>
-            <div class="res-btn btn-pdf">プリントを開く</div>
-          `;
-          resList.appendChild(a);
-        });
-
-        // 3. サンプルコード
-        codeItems.forEach(item => {
-          const codeBox = document.createElement('div');
-          codeBox.className = 'code-card';
-          const langHtml = item.language ? `<span class="code-lang">${escapeHtml(item.language)}</span>` : '';
-          codeBox.innerHTML = `
-            <div class="code-header">
-              <div>${langHtml}<strong>${escapeHtml(item.title || 'サンプルコード')}</strong></div>
-              <button class="copy-btn">コピー</button>
-            </div>
-            <pre><code>${escapeHtml(item.code)}</code></pre>
-          `;
-          const copyBtn = codeBox.querySelector('.copy-btn');
-          copyBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            navigator.clipboard.writeText(item.code).then(() => {
-              copyBtn.textContent = 'コピー完了！';
-              setTimeout(() => { copyBtn.textContent = 'コピー'; }, 2000);
-            });
-          });
-          resList.appendChild(codeBox);
-        });
-
-        if (totalCount === 0) {
-          resList.innerHTML = '<p class="empty-msg">このゾーンにはまだ教材が登録されていません。</p>';
-        }
-
-        body.appendChild(resList);
-
-        header.addEventListener('click', () => {
-          const isOpen = card.classList.toggle('is-expanded');
-          header.querySelector('.zone-toggle-icon').textContent = isOpen ? '▲ 閉じる' : '▼ 開く';
-        });
-
-        card.appendChild(header);
-        card.appendChild(body);
-        container.appendChild(card);
-      });
+      }
     }
 
     function escapeHtml(str) {
