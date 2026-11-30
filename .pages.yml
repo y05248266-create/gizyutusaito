@@ -52,7 +52,10 @@ content:
             summary: "{fields.zone_title}（{fields.field}）"
         fields:
           - name: is_hidden
-            label: 一時非表示（ONにすると下書きになり生徒の画面から隠れます）
+            label: 一時非表示（ONにすると下書きになり生徒の画面から完全に隠れます）
+            type: boolean
+          - name: is_done
+            label: 授業済み（ONにすると下の「授業済みゾーン」に移動し薄く表示されます）
             type: boolean
           - name: zone_title
             label: ゾーン名・単元タイトル
@@ -79,8 +82,9 @@ content:
                 summary: "{fields.title}"
             fields:
               - name: title
-                label: 画像のタイトル（例：完成見本、回路図、今日の板書）
+                label: 画像のタイトル
                 type: string
+                default: 見本画像
               - name: description
                 label: 補足説明（任意）
                 type: string
@@ -96,11 +100,13 @@ content:
                 summary: "{fields.title}"
             fields:
               - name: badge
-                label: ラベル（例：自作シミュレーター、確認クイズ）
+                label: ラベル
                 type: string
+                default: 自作HTMLアプリ
               - name: title
                 label: アプリのタイトル
                 type: string
+                default: 学習アプリ
               - name: description
                 label: 生徒向けの説明文（任意）
                 type: string
@@ -118,6 +124,7 @@ content:
               - name: kind
                 label: 種類を選択
                 type: select
+                default: 学習サイト・アプリ
                 options:
                   values:
                     - 学習サイト・アプリ
@@ -127,6 +134,7 @@ content:
               - name: title
                 label: 表示タイトル
                 type: string
+                default: 学習サイト
               - name: url
                 label: URL（https://...）
                 type: string
@@ -142,11 +150,13 @@ content:
                 summary: "{fields.title}"
             fields:
               - name: badge
-                label: ラベル（例：ワークシート、解説プリント、設計図）
+                label: ラベル
                 type: string
+                default: プリント
               - name: title
                 label: プリント名
                 type: string
+                default: プリント
               - name: description
                 label: 補足説明（任意）
                 type: string
@@ -167,6 +177,7 @@ content:
               - name: title
                 label: コードのタイトル
                 type: string
+                default: サンプルコード
               - name: code
                 label: プログラムコード本体
                 type: text
@@ -185,7 +196,10 @@ content:
             summary: "{fields.zone_title}（{fields.field}）"
         fields:
           - name: is_hidden
-            label: 一時非表示（ONにすると下書きになり生徒の画面から隠れます）
+            label: 一時非表示（ONにすると下書きになり生徒の画面から完全に隠れます）
+            type: boolean
+          - name: is_done
+            label: 授業済み（ONにすると下の「授業済みゾーン」に移動し薄く表示されます）
             type: boolean
           - name: zone_title
             label: ゾーン名・単元タイトル
@@ -214,6 +228,7 @@ content:
               - name: title
                 label: 画像のタイトル
                 type: string
+                default: 見本画像
               - name: description
                 label: 補足説明（任意）
                 type: string
@@ -231,9 +246,11 @@ content:
               - name: badge
                 label: ラベル
                 type: string
+                default: 自作HTMLアプリ
               - name: title
                 label: アプリのタイトル
                 type: string
+                default: 学習アプリ
               - name: description
                 label: 生徒向けの説明文（任意）
                 type: string
@@ -251,6 +268,7 @@ content:
               - name: kind
                 label: 種類を選択
                 type: select
+                default: 学習サイト・アプリ
                 options:
                   values:
                     - 学習サイト・アプリ
@@ -260,6 +278,7 @@ content:
               - name: title
                 label: 表示タイトル
                 type: string
+                default: 学習サイト
               - name: url
                 label: URL（https://...）
                 type: string
@@ -277,9 +296,11 @@ content:
               - name: badge
                 label: ラベル
                 type: string
+                default: プリント
               - name: title
                 label: プリント名
                 type: string
+                default: プリント
               - name: description
                 label: 補足説明（任意）
                 type: string
@@ -295,11 +316,12 @@ content:
                 summary: "{fields.title}"
             fields:
               - name: language
-                label: 言語
+                label: 言語（例：Python / JavaScript / HTML）
                 type: string
               - name: title
                 label: コードのタイトル
                 type: string
+                default: サンプルコード
               - name: code
                 label: プログラムコード本体
                 type: text
@@ -318,7 +340,10 @@ content:
             summary: "{fields.zone_title}（{fields.field}）"
         fields:
           - name: is_hidden
-            label: 一時非表示（ONにすると下書きになり生徒の画面から隠れます）
+            label: 一時非表示（ONにすると下書きになり生徒の画面から完全に隠れます）
+            type: boolean
+          - name: is_done
+            label: 授業済み（ONにすると下の「授業済みゾーン」に移動し薄く表示されます）
             type: boolean
           - name: zone_title
             label: ゾーン名・単元タイトル
@@ -347,6 +372,7 @@ content:
               - name: title
                 label: 画像のタイトル
                 type: string
+                default: 見本画像
               - name: description
                 label: 補足説明（任意）
                 type: string
@@ -364,9 +390,11 @@ content:
               - name: badge
                 label: ラベル
                 type: string
+                default: 自作HTMLアプリ
               - name: title
                 label: アプリのタイトル
                 type: string
+                default: 学習アプリ
               - name: description
                 label: 生徒向けの説明文（任意）
                 type: string
@@ -384,6 +412,7 @@ content:
               - name: kind
                 label: 種類を選択
                 type: select
+                default: 学習サイト・アプリ
                 options:
                   values:
                     - 学習サイト・アプリ
@@ -393,6 +422,7 @@ content:
               - name: title
                 label: 表示タイトル
                 type: string
+                default: 学習サイト
               - name: url
                 label: URL（https://...）
                 type: string
@@ -410,9 +440,11 @@ content:
               - name: badge
                 label: ラベル
                 type: string
+                default: プリント
               - name: title
                 label: プリント名
                 type: string
+                default: プリント
               - name: description
                 label: 補足説明（任意）
                 type: string
@@ -428,11 +460,12 @@ content:
                 summary: "{fields.title}"
             fields:
               - name: language
-                label: 言語
+                label: 言語（例：Python / JavaScript / HTML）
                 type: string
               - name: title
                 label: コードのタイトル
                 type: string
+                default: サンプルコード
               - name: code
                 label: プログラムコード本体
                 type: text
@@ -451,7 +484,10 @@ content:
             summary: "{fields.zone_title}（{fields.field}）"
         fields:
           - name: is_hidden
-            label: 一時非表示（ONにすると下書きになり生徒の画面から隠れます）
+            label: 一時非表示（ONにすると下書きになり生徒の画面から完全に隠れます）
+            type: boolean
+          - name: is_done
+            label: 授業済み（ONにすると下の「授業済みゾーン」に移動し薄く表示されます）
             type: boolean
           - name: zone_title
             label: ゾーン名・ツールタイトル
@@ -480,6 +516,7 @@ content:
               - name: title
                 label: 画像のタイトル
                 type: string
+                default: 見本画像
               - name: description
                 label: 補足説明（任意）
                 type: string
@@ -497,9 +534,11 @@ content:
               - name: badge
                 label: ラベル
                 type: string
+                default: 自作HTMLアプリ
               - name: title
                 label: アプリのタイトル
                 type: string
+                default: 学習アプリ
               - name: description
                 label: 生徒向けの説明文（任意）
                 type: string
@@ -517,6 +556,7 @@ content:
               - name: kind
                 label: 種類を選択
                 type: select
+                default: 学習サイト・アプリ
                 options:
                   values:
                     - 学習サイト・アプリ
@@ -526,6 +566,7 @@ content:
               - name: title
                 label: 表示タイトル
                 type: string
+                default: 学習サイト
               - name: url
                 label: URL（https://...）
                 type: string
@@ -543,9 +584,11 @@ content:
               - name: badge
                 label: ラベル
                 type: string
+                default: プリント
               - name: title
                 label: プリント名
                 type: string
+                default: プリント
               - name: description
                 label: 補足説明（任意）
                 type: string
@@ -561,11 +604,12 @@ content:
                 summary: "{fields.title}"
             fields:
               - name: language
-                label: 言語
+                label: 言語（例：Python / JavaScript / HTML）
                 type: string
               - name: title
                 label: コードのタイトル
                 type: string
+                default: サンプルコード
               - name: code
                 label: プログラムコード本体
                 type: text
