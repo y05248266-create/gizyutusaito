@@ -1,3 +1,32 @@
 {
-  "zones": []
+  "zones": [
+    {
+      "is_hidden": false,
+      "is_done": false,
+      "zone_title": "3年アルゴロジックジュニア答え",
+      "field": "情報の技術",
+      "web_items": [
+        {
+          "kind": "参考ページ",
+          "title": "アルゴロジックジュニア答え",
+          "url": "https://algo.jeita.or.jp/answer.html",
+          "description": "授業が終わったら見ましょう。答えを見ないでやるから”楽しい！”"
+        }
+      ]
+    },
+    {
+      "is_hidden": false,
+      "is_done": false,
+      "zone_title": "3年アルゴロジックチャレンジ答え",
+      "field": "情報の技術",
+      "pdf_items": [
+        {
+          "badge": "アルゴロジックチャレンジ答え",
+          "title": "アルゴロジックチャレンジ答え",
+          "description": "授業が終わったら見ましょう。答えを見ないでやるから”楽しい！”",
+          "file": "materials/アルゴロジックチャレンジ　答え.pdf"
+        }
+      ]
+    }
+  ]
 }
