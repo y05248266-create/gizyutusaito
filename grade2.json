@@ -2,7 +2,7 @@
   "zones": [
     {
       "is_hidden": false,
-      "is_done": true,
+      "is_done": false,
       "zone_title": "エネルギー変換の技術と資源について理解しよう",
       "field": "エネルギー変換の技術",
       "web_items": [
@@ -11,18 +11,11 @@
           "title": "学習サイト",
           "url": "https://y05248266-create.github.io/enerugi-hennkan/"
         }
-      ],
-      "pdf_items": [
-        {
-          "badge": "プリント",
-          "title": "プリント",
-          "file": "materials/★★エネルギー変換の技術-1.pdf"
-        }
       ]
     },
     {
       "is_hidden": false,
-      "is_done": false,
+      "is_done": true,
       "zone_title": "発電方法と送電・電力バランスをマスターしよう",
       "field": "エネルギー変換の技術",
       "web_items": [
@@ -30,13 +23,6 @@
           "kind": "学習サイト・アプリ",
           "title": "学習サイト",
           "url": "https://y05248266-create.github.io/hatuden3/"
-        }
-      ],
-      "pdf_items": [
-        {
-          "badge": "プリント",
-          "title": "プリント",
-          "file": "materials/★電力バランスゲーム　送電あり.pdf"
         }
       ]
     },
@@ -51,13 +37,6 @@
           "title": "学習サイト",
           "url": "https://y05248266-create.github.io/setudentoku-rucyoisu/"
         }
-      ],
-      "pdf_items": [
-        {
-          "badge": "プリント",
-          "title": "プリント",
-          "file": "materials/★★クールチョイスすごろく　電気エネルギーあり-1.pdf"
-        }
       ]
     },
     {
@@ -71,13 +50,6 @@
           "title": "学習サイト＋保守点検パトロール",
           "url": "https://y05248266-create.github.io/denkikinohosyutennken/"
         }
-      ],
-      "pdf_items": [
-        {
-          "badge": "プリント",
-          "title": "プリント",
-          "file": "materials/電気保守点検.pdf"
-        }
       ]
     },
     {
@@ -90,13 +62,6 @@
           "kind": "学習サイト・アプリ",
           "title": "学習サイト",
           "url": "https://y05248266-create.github.io/ansinraito1/"
-        }
-      ],
-      "pdf_items": [
-        {
-          "badge": "プリント",
-          "title": "プリント",
-          "file": "materials/1★電気部品(LEDあり)と機械部品 あんしんライト-1.pdf"
         }
       ]
     },
@@ -157,13 +122,6 @@
           "kind": "解説動画",
           "title": "あんしんライトねじ回す",
           "url": "https://youtu.be/dHaGXopiOzU"
-        }
-      ],
-      "pdf_items": [
-        {
-          "badge": "プリント",
-          "title": "プリント",
-          "file": "materials/2★はんだづけと組み立て あんしんライト.pdf"
         }
       ]
     },
