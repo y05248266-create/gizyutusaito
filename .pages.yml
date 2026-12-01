@@ -1,6 +1,7 @@
 media:
   input: materials
   output: materials
+  extensions: [pdf, jpg, jpeg, png, gif, webp, html, zip, txt, py, js, css, docx, xlsx, pptx]
   label: 📂 教材ファイル倉庫（PDF・画像・HTMLをまとめてドロップ）
 content:
   - name: common_settings
