@@ -2,7 +2,7 @@
   "zones": [
     {
       "is_hidden": false,
-      "is_done": false,
+      "is_done": true,
       "zone_title": "エネルギー変換の技術と資源について理解しよう",
       "field": "エネルギー変換の技術",
       "web_items": [
