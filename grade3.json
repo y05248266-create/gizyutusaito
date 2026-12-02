@@ -47,8 +47,8 @@
       ]
     },
     {
-      "is_hidden": true,
-      "is_done": false,
+      "is_hidden": false,
+      "is_done": true,
       "zone_title": "情報モラルを身につけて安全にネットを使おう",
       "field": "情報の技術",
       "web_items": [
@@ -60,8 +60,8 @@
       ]
     },
     {
-      "is_hidden": true,
-      "is_done": false,
+      "is_hidden": false,
+      "is_done": true,
       "zone_title": "情報機器とネットワーク、セキュリティをマスターしよう",
       "field": "情報の技術",
       "web_items": [
