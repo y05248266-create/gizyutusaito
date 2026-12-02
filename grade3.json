@@ -71,6 +71,19 @@
           "url": "https://www.youtube.com/watch?v=LmdJcpPbCvc"
         }
       ]
+    },
+    {
+      "is_hidden": false,
+      "is_done": true,
+      "zone_title": "コンピュータの内部と処理の流れ・データの量をマスターしよう",
+      "field": "情報の技術",
+      "web_items": [
+        {
+          "kind": "学習サイト・アプリ",
+          "title": "学習サイト",
+          "url": "https://y05248266-create.github.io/konnpyu-tanaiputode-taryou/"
+        }
+      ]
     }
   ]
 }
