@@ -1,7 +1,7 @@
 {
   "zones": [
     {
-      "is_hidden": true,
+      "is_hidden": false,
       "is_done": false,
       "zone_title": "3年アルゴロジックジュニア答え",
       "field": "情報の技術",
