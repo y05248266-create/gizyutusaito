@@ -3,32 +3,6 @@
     {
       "is_hidden": false,
       "is_done": true,
-      "zone_title": "情報モラルを身につけて安全にネットを使おう",
-      "field": "情報の技術",
-      "web_items": [
-        {
-          "kind": "学習サイト・アプリ",
-          "title": "学習サイト",
-          "url": "https://y05248266-create.github.io/zyouhoumorarukaruta3nenn/"
-        }
-      ]
-    },
-    {
-      "is_hidden": false,
-      "is_done": true,
-      "zone_title": "情報機器とネットワーク、セキュリティをマスターしよう",
-      "field": "情報の技術",
-      "web_items": [
-        {
-          "kind": "学習サイト・アプリ",
-          "title": "学習サイト",
-          "url": "https://y05248266-create.github.io/zyouhoukisonohukusyuu3nnnenn/"
-        }
-      ]
-    },
-    {
-      "is_hidden": false,
-      "is_done": false,
       "zone_title": "計測制御(自動化)技術を理解しよう",
       "field": "情報の技術",
       "web_items": [
@@ -73,15 +47,28 @@
       ]
     },
     {
-      "is_hidden": false,
-      "is_done": true,
-      "zone_title": "コンピュータの内部と処理の流れ・データの量をマスターしよう",
+      "is_hidden": true,
+      "is_done": false,
+      "zone_title": "情報モラルを身につけて安全にネットを使おう",
       "field": "情報の技術",
       "web_items": [
         {
           "kind": "学習サイト・アプリ",
           "title": "学習サイト",
-          "url": "https://y05248266-create.github.io/konnpyu-tanaiputode-taryou/"
+          "url": "https://y05248266-create.github.io/zyouhoumorarukaruta3nenn/"
+        }
+      ]
+    },
+    {
+      "is_hidden": true,
+      "is_done": false,
+      "zone_title": "情報機器とネットワーク、セキュリティをマスターしよう",
+      "field": "情報の技術",
+      "web_items": [
+        {
+          "kind": "学習サイト・アプリ",
+          "title": "学習サイト",
+          "url": "https://y05248266-create.github.io/zyouhoukisonohukusyuu3nnnenn/"
         }
       ]
     }
