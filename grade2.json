@@ -91,7 +91,7 @@
     {
       "is_hidden": false,
       "is_done": false,
-      "zone_title": "あんしんライトのはんだづけと組み立てをしよう",
+      "zone_title": "はんだづけのおさらいをして安心ライトを作ろう",
       "field": "エネルギー変換の技術",
       "image_items": [
         {
@@ -119,7 +119,7 @@
         {
           "kind": "学習サイト・アプリ",
           "title": "学習サイト",
-          "url": "https://y05248266-create.github.io/hndazuke/"
+          "url": "https://y05248266-create.github.io/handadukeannsinnraito/"
         },
         {
           "kind": "解説動画",
