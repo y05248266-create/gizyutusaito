@@ -57,11 +57,21 @@
       "is_done": false,
       "zone_title": "あんしんライトの部品を知ろう",
       "field": "エネルギー変換の技術",
+      "image_items": [
+        {
+          "title": "部品入れ込み”表”",
+          "image_file": "materials/IMG_0138.jpg"
+        },
+        {
+          "title": "部品入れ込み”裏”",
+          "image_file": "materials/IMG_0139.jpg"
+        }
+      ],
       "web_items": [
         {
           "kind": "学習サイト・アプリ",
           "title": "学習サイト",
-          "url": "https://y05248266-create.github.io/ansinraito1/"
+          "url": "https://y05248266-create.github.io/handadukeannsinnraito/"
         }
       ]
     },
