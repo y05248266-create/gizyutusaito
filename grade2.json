@@ -68,6 +68,12 @@
     {
       "is_hidden": false,
       "is_done": false,
+      "zone_title": "はんだづけの練習",
+      "field": "エネルギー変換の技術"
+    },
+    {
+      "is_hidden": false,
+      "is_done": false,
       "zone_title": "あんしんライトのはんだづけと組み立てをしよう",
       "field": "エネルギー変換の技術",
       "image_items": [
