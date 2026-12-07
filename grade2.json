@@ -68,8 +68,15 @@
     {
       "is_hidden": false,
       "is_done": false,
-      "zone_title": "はんだづけの練習",
-      "field": "エネルギー変換の技術"
+      "zone_title": "まずは安全にはんだづけをマスターしよう",
+      "field": "エネルギー変換の技術",
+      "web_items": [
+        {
+          "kind": "学習サイト・アプリ",
+          "title": "学習サイト",
+          "url": "https://y05248266-create.github.io/handadukerensyuu/"
+        }
+      ]
     },
     {
       "is_hidden": false,
