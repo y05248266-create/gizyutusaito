@@ -28,7 +28,7 @@
     },
     {
       "is_hidden": false,
-      "is_done": false,
+      "is_done": true,
       "zone_title": "電気エネルギーの仕組みと節電を学ぼう",
       "field": "エネルギー変換の技術",
       "web_items": [
