@@ -44,6 +44,12 @@
       "is_done": false,
       "zone_title": "電気機器の安全な使用と保守点検をマスターしよう",
       "field": "エネルギー変換の技術",
+      "image_items": [
+        {
+          "title": "電気点検保守パトロール神モード現在学年最高得点画像",
+          "image_file": "materials/Screenshot 2026-12-10 15.17.03.png"
+        }
+      ],
       "web_items": [
         {
           "kind": "学習サイト・アプリ",
