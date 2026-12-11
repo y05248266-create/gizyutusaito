@@ -84,6 +84,19 @@
           "url": "https://www.youtube.com/watch?v=LmdJcpPbCvc"
         }
       ]
+    },
+    {
+      "is_hidden": false,
+      "is_done": false,
+      "zone_title": "３年３学期技術　振り返り",
+      "instruction": "最後の振り返りはグーグルフォームでの打ち込みにします。\n下記のサイトへアクセスして回答をしてください。\n最後の成績にも反映させます。",
+      "web_items": [
+        {
+          "kind": "課題提出・アンケート",
+          "title": "振り返り",
+          "url": "https://forms.gle/5jabxYztAtf3L4pZA"
+        }
+      ]
     }
   ]
 }
