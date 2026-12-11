@@ -56,7 +56,14 @@
       "is_hidden": false,
       "is_done": true,
       "zone_title": "知的財産権について理解を深めよう",
-      "field": "情報の技術"
+      "field": "情報の技術",
+      "web_items": [
+        {
+          "kind": "学習サイト・アプリ",
+          "title": "学習サイト",
+          "url": "https://y05248266-create.github.io/titekizaisan/"
+        }
+      ]
     },
     {
       "is_hidden": false,
