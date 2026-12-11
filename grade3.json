@@ -42,6 +42,19 @@
     {
       "is_hidden": false,
       "is_done": true,
+      "zone_title": "２進数とデジタル化について学ぼう",
+      "field": "情報の技術",
+      "web_items": [
+        {
+          "kind": "学習サイト・アプリ",
+          "title": "学習サイト",
+          "url": "https://y05248266-create.github.io/2sinnsuu/"
+        }
+      ]
+    },
+    {
+      "is_hidden": false,
+      "is_done": true,
       "zone_title": "計測制御(自動化)技術を理解しよう",
       "field": "情報の技術",
       "web_items": [
@@ -96,19 +109,6 @@
           "kind": "課題提出・アンケート",
           "title": "振り返り",
           "url": "https://forms.gle/5jabxYztAtf3L4pZA"
-        }
-      ]
-    },
-    {
-      "is_hidden": false,
-      "is_done": true,
-      "zone_title": "２進数とデジタル化について学ぼう",
-      "field": "情報の技術",
-      "web_items": [
-        {
-          "kind": "学習サイト・アプリ",
-          "title": "学習サイト",
-          "url": "https://y05248266-create.github.io/2sinnsuu/"
         }
       ]
     }
