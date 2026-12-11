@@ -55,6 +55,12 @@
     {
       "is_hidden": false,
       "is_done": true,
+      "zone_title": "知的財産権について理解を深めよう",
+      "field": "情報の技術"
+    },
+    {
+      "is_hidden": false,
+      "is_done": true,
       "zone_title": "計測制御(自動化)技術を理解しよう",
       "field": "情報の技術",
       "web_items": [
