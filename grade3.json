@@ -126,7 +126,7 @@
       ]
     },
     {
-      "is_hidden": false,
+      "is_hidden": true,
       "is_done": false,
       "zone_title": "自動車の仕組みと安全・環境技術について学ぼう",
       "field": "エネルギー変換の技術",
