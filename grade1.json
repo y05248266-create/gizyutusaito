@@ -16,12 +16,6 @@
     {
       "is_hidden": false,
       "is_done": false,
-      "zone_title": "情報モラルかるた",
-      "field": "情報の技術"
-    },
-    {
-      "is_hidden": false,
-      "is_done": false,
       "zone_title": "タッチタイピングの技術と習得をマスターしよう",
       "field": "情報の技術",
       "web_items": [
@@ -36,6 +30,42 @@
           "url": "https://y05248266-create.github.io/taipinngusaito/"
         }
       ]
+    },
+    {
+      "is_hidden": false,
+      "is_done": false,
+      "zone_title": "情報モラル(基礎)かるた",
+      "field": "情報の技術"
+    },
+    {
+      "is_hidden": false,
+      "is_done": false,
+      "zone_title": "情報モラル(応用)ビデオ鑑賞",
+      "field": "情報の技術"
+    },
+    {
+      "is_hidden": false,
+      "is_done": false,
+      "zone_title": "情報モラル(発展)を守らないとどうなるか",
+      "field": "情報の技術"
+    },
+    {
+      "is_hidden": false,
+      "is_done": false,
+      "zone_title": "情報機器",
+      "field": "情報の技術"
+    },
+    {
+      "is_hidden": false,
+      "is_done": false,
+      "zone_title": "インターネット",
+      "field": "情報の技術"
+    },
+    {
+      "is_hidden": false,
+      "is_done": false,
+      "zone_title": "情報セキュリティ",
+      "field": "情報の技術"
     }
   ]
 }
