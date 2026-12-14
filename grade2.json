@@ -5,6 +5,12 @@
       "is_done": true,
       "zone_title": "エネルギー変換の技術と資源について理解しよう",
       "field": "エネルギー変換の技術",
+      "image_items": [
+        {
+          "title": "エネルギー変換パズル学年最速",
+          "image_file": "materials/2026-12-14 092918.png"
+        }
+      ],
       "web_items": [
         {
           "kind": "学習サイト・アプリ",
