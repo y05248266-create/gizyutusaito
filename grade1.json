@@ -16,6 +16,12 @@
     {
       "is_hidden": false,
       "is_done": false,
+      "zone_title": "情報モラルかるた",
+      "field": "情報の技術"
+    },
+    {
+      "is_hidden": false,
+      "is_done": false,
       "zone_title": "タッチタイピングの技術と習得をマスターしよう",
       "field": "情報の技術",
       "web_items": [
