@@ -7,12 +7,16 @@
       "field": "エネルギー変換の技術",
       "image_items": [
         {
+          "is_hidden": false,
+          "order": -1,
           "title": "エネルギー変換パズル学年最速",
           "image_file": "materials/2026-12-14 092918.png"
         }
       ],
       "web_items": [
         {
+          "is_hidden": false,
+          "order": 1,
           "kind": "学習サイト・アプリ",
           "title": "学習サイト",
           "url": "https://y05248266-create.github.io/enerugi-hennkan/"
@@ -26,6 +30,7 @@
       "field": "エネルギー変換の技術",
       "web_items": [
         {
+          "is_hidden": false,
           "kind": "学習サイト・アプリ",
           "title": "学習サイト",
           "url": "https://y05248266-create.github.io/hatuden3/"
@@ -39,6 +44,7 @@
       "field": "エネルギー変換の技術",
       "web_items": [
         {
+          "is_hidden": false,
           "kind": "学習サイト・アプリ",
           "title": "学習サイト",
           "url": "https://y05248266-create.github.io/setudentoku-rucyoisu/"
@@ -52,12 +58,14 @@
       "field": "エネルギー変換の技術",
       "image_items": [
         {
+          "is_hidden": false,
           "title": "電気点検保守パトロール神モード現在学年最高得点画像",
           "image_file": "materials/Screenshot 2026-12-11 12.29.51.png"
         }
       ],
       "web_items": [
         {
+          "is_hidden": false,
           "kind": "学習サイト・アプリ",
           "title": "学習サイト＋保守点検パトロール",
           "url": "https://y05248266-create.github.io/denkikinohosyutennken/"
@@ -71,26 +79,31 @@
       "field": "エネルギー変換の技術",
       "image_items": [
         {
+          "is_hidden": false,
           "title": "部品入れ込み”表”",
           "image_file": "materials/IMG_0138.jpg"
         },
         {
+          "is_hidden": false,
           "title": "部品入れ込み”裏”",
           "image_file": "materials/IMG_0139.jpg"
         }
       ],
       "web_items": [
         {
+          "is_hidden": false,
           "kind": "学習サイト・アプリ",
           "title": "学習サイト",
           "url": "https://y05248266-create.github.io/ansinraito1/"
         },
         {
+          "is_hidden": false,
           "kind": "解説動画",
           "title": "あんしんライト取り出し仕方動画",
           "url": "https://drive.google.com/file/d/1kcgQ0CT_rLckLzrhI9SFWVu5TBfkRbHd/view?usp=sharing"
         },
         {
+          "is_hidden": false,
           "kind": "解説動画",
           "title": "あんしんライト取り付け仕方動画",
           "url": "https://drive.google.com/file/d/17F-51-3kFjpuTBFhZ64fncQ8phu6wlGO/view?usp=sharing"
@@ -104,16 +117,19 @@
       "field": "エネルギー変換の技術",
       "image_items": [
         {
+          "is_hidden": false,
           "title": "練習の完成画像表",
           "image_file": "materials/rennsyuu.jpg"
         },
         {
+          "is_hidden": false,
           "title": "はんだづけ完了後、コードつないでダイナモ回して電気がつくか",
           "image_file": "materials/IMG_6862.jpeg"
         }
       ],
       "web_items": [
         {
+          "is_hidden": false,
           "kind": "学習サイト・アプリ",
           "title": "学習サイト",
           "url": "https://y05248266-create.github.io/handadukerensyuu/"
@@ -127,21 +143,25 @@
       "field": "エネルギー変換の技術",
       "image_items": [
         {
+          "is_hidden": false,
           "title": "入れこみ見本画像表",
           "description": "部品間違えないように！",
           "image_file": "materials/IMG_0138.jpg"
         },
         {
+          "is_hidden": false,
           "title": "入れこみ見本画像裏",
           "description": "きちんと針がね(リード線)折ることが大切",
           "image_file": "materials/IMG_0139.jpg"
         },
         {
+          "is_hidden": false,
           "title": "コードつなげ方見本画像",
           "description": "はんだづけ終了したら",
           "image_file": "materials/IMG_0163.jpg"
         },
         {
+          "is_hidden": false,
           "title": "ねじ取りつけるとき見本画像",
           "description": "USBがきちんと穴から見えるまでコードをきれいにして抑え込む",
           "image_file": "materials/IMG_0164.jpg"
@@ -149,16 +169,19 @@
       ],
       "web_items": [
         {
+          "is_hidden": false,
           "kind": "学習サイト・アプリ",
           "title": "学習サイト",
           "url": "https://y05248266-create.github.io/handadukeannsinnraito/"
         },
         {
+          "is_hidden": false,
           "kind": "解説動画",
           "title": "あんしんライトはんだづけ仕方動画",
           "url": "https://drive.google.com/file/d/1GkTQWfEtWHr7y2vag1KQRQxEECDcbx6f/view?usp=sharing"
         },
         {
+          "is_hidden": false,
           "kind": "解説動画",
           "title": "あんしんライト組み立て仕方動画",
           "url": "https://drive.google.com/file/d/1IM6Hj-9XtiplrOYD9_tlWkRhCPR5gIAK/view?usp=sharing"
@@ -173,6 +196,7 @@
       "instruction": "これは学習なので、かるたに積極的に参加しましょう",
       "web_items": [
         {
+          "is_hidden": false,
           "kind": "学習サイト・アプリ",
           "title": "学習サイト",
           "url": "https://y05248266-create.github.io/enerugi-hennkankaruta/"
@@ -180,6 +204,7 @@
       ],
       "pdf_items": [
         {
+          "is_hidden": false,
           "badge": "プリント",
           "title": "プリント"
         }
