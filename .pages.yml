@@ -10,7 +10,10 @@ content:
     path: data.json
     fields:
       - name: password
-        label: 閲覧パスワード（空欄にするとパスワードなしで公開）
+        label: 生徒用 閲覧パスワード（空欄にするとパスワードなしで公開）
+        type: string
+      - name: teacher_password
+        label: 教員用タブのパスワード（空欄の場合は生徒用と同じ）
         type: string
       - name: site_title
         label: サイトタイトル
@@ -80,8 +83,14 @@ content:
             list:
               collapsible:
                 collapsed: true
-                summary: "{fields.title}"
+                summary: "[順:{fields.order}] {fields.title}"
             fields:
+              - name: is_hidden
+                label: 一時非表示（ONにすると生徒の画面から隠れます）
+                type: boolean
+              - name: order
+                label: 表示順番（数字が小さいほど前に表示・空欄可）
+                type: number
               - name: title
                 label: 画像のタイトル
                 type: string
@@ -98,8 +107,14 @@ content:
             list:
               collapsible:
                 collapsed: true
-                summary: "{fields.title}"
+                summary: "[順:{fields.order}] {fields.title}"
             fields:
+              - name: is_hidden
+                label: 一時非表示（ONにすると生徒の画面から隠れます）
+                type: boolean
+              - name: order
+                label: 表示順番（数字が小さいほど前に表示・空欄可）
+                type: number
               - name: badge
                 label: ラベル
                 type: string
@@ -120,8 +135,14 @@ content:
             list:
               collapsible:
                 collapsed: true
-                summary: "{fields.title}"
+                summary: "[順:{fields.order}] {fields.title}"
             fields:
+              - name: is_hidden
+                label: 一時非表示（ONにすると生徒の画面から隠れます）
+                type: boolean
+              - name: order
+                label: 表示順番（数字が小さいほど前に表示・空欄可）
+                type: number
               - name: kind
                 label: 種類を選択
                 type: select
@@ -148,8 +169,14 @@ content:
             list:
               collapsible:
                 collapsed: true
-                summary: "{fields.title}"
+                summary: "[順:{fields.order}] {fields.title}"
             fields:
+              - name: is_hidden
+                label: 一時非表示（ONにすると生徒の画面から隠れます）
+                type: boolean
+              - name: order
+                label: 表示順番（数字が小さいほど前に表示・空欄可）
+                type: number
               - name: badge
                 label: ラベル
                 type: string
@@ -170,8 +197,14 @@ content:
             list:
               collapsible:
                 collapsed: true
-                summary: "{fields.title}"
+                summary: "[順:{fields.order}] {fields.title}"
             fields:
+              - name: is_hidden
+                label: 一時非表示（ONにすると生徒の画面から隠れます）
+                type: boolean
+              - name: order
+                label: 表示順番（数字が小さいほど前に表示・空欄可）
+                type: number
               - name: language
                 label: 言語（例：Python / JavaScript / HTML）
                 type: string
@@ -224,8 +257,14 @@ content:
             list:
               collapsible:
                 collapsed: true
-                summary: "{fields.title}"
+                summary: "[順:{fields.order}] {fields.title}"
             fields:
+              - name: is_hidden
+                label: 一時非表示（ONにすると生徒の画面から隠れます）
+                type: boolean
+              - name: order
+                label: 表示順番（数字が小さいほど前に表示・空欄可）
+                type: number
               - name: title
                 label: 画像のタイトル
                 type: string
@@ -242,8 +281,14 @@ content:
             list:
               collapsible:
                 collapsed: true
-                summary: "{fields.title}"
+                summary: "[順:{fields.order}] {fields.title}"
             fields:
+              - name: is_hidden
+                label: 一時非表示（ONにすると生徒の画面から隠れます）
+                type: boolean
+              - name: order
+                label: 表示順番（数字が小さいほど前に表示・空欄可）
+                type: number
               - name: badge
                 label: ラベル
                 type: string
@@ -264,8 +309,14 @@ content:
             list:
               collapsible:
                 collapsed: true
-                summary: "{fields.title}"
+                summary: "[順:{fields.order}] {fields.title}"
             fields:
+              - name: is_hidden
+                label: 一時非表示（ONにすると生徒の画面から隠れます）
+                type: boolean
+              - name: order
+                label: 表示順番（数字が小さいほど前に表示・空欄可）
+                type: number
               - name: kind
                 label: 種類を選択
                 type: select
@@ -292,8 +343,14 @@ content:
             list:
               collapsible:
                 collapsed: true
-                summary: "{fields.title}"
+                summary: "[順:{fields.order}] {fields.title}"
             fields:
+              - name: is_hidden
+                label: 一時非表示（ONにすると生徒の画面から隠れます）
+                type: boolean
+              - name: order
+                label: 表示順番（数字が小さいほど前に表示・空欄可）
+                type: number
               - name: badge
                 label: ラベル
                 type: string
@@ -314,8 +371,14 @@ content:
             list:
               collapsible:
                 collapsed: true
-                summary: "{fields.title}"
+                summary: "[順:{fields.order}] {fields.title}"
             fields:
+              - name: is_hidden
+                label: 一時非表示（ONにすると生徒の画面から隠れます）
+                type: boolean
+              - name: order
+                label: 表示順番（数字が小さいほど前に表示・空欄可）
+                type: number
               - name: language
                 label: 言語（例：Python / JavaScript / HTML）
                 type: string
@@ -368,8 +431,14 @@ content:
             list:
               collapsible:
                 collapsed: true
-                summary: "{fields.title}"
+                summary: "[順:{fields.order}] {fields.title}"
             fields:
+              - name: is_hidden
+                label: 一時非表示（ONにすると生徒の画面から隠れます）
+                type: boolean
+              - name: order
+                label: 表示順番（数字が小さいほど前に表示・空欄可）
+                type: number
               - name: title
                 label: 画像のタイトル
                 type: string
@@ -386,8 +455,14 @@ content:
             list:
               collapsible:
                 collapsed: true
-                summary: "{fields.title}"
+                summary: "[順:{fields.order}] {fields.title}"
             fields:
+              - name: is_hidden
+                label: 一時非表示（ONにすると生徒の画面から隠れます）
+                type: boolean
+              - name: order
+                label: 表示順番（数字が小さいほど前に表示・空欄可）
+                type: number
               - name: badge
                 label: ラベル
                 type: string
@@ -408,8 +483,14 @@ content:
             list:
               collapsible:
                 collapsed: true
-                summary: "{fields.title}"
+                summary: "[順:{fields.order}] {fields.title}"
             fields:
+              - name: is_hidden
+                label: 一時非表示（ONにすると生徒の画面から隠れます）
+                type: boolean
+              - name: order
+                label: 表示順番（数字が小さいほど前に表示・空欄可）
+                type: number
               - name: kind
                 label: 種類を選択
                 type: select
@@ -436,8 +517,14 @@ content:
             list:
               collapsible:
                 collapsed: true
-                summary: "{fields.title}"
+                summary: "[順:{fields.order}] {fields.title}"
             fields:
+              - name: is_hidden
+                label: 一時非表示（ONにすると生徒の画面から隠れます）
+                type: boolean
+              - name: order
+                label: 表示順番（数字が小さいほど前に表示・空欄可）
+                type: number
               - name: badge
                 label: ラベル
                 type: string
@@ -458,8 +545,14 @@ content:
             list:
               collapsible:
                 collapsed: true
-                summary: "{fields.title}"
+                summary: "[順:{fields.order}] {fields.title}"
             fields:
+              - name: is_hidden
+                label: 一時非表示（ONにすると生徒の画面から隠れます）
+                type: boolean
+              - name: order
+                label: 表示順番（数字が小さいほど前に表示・空欄可）
+                type: number
               - name: language
                 label: 言語（例：Python / JavaScript / HTML）
                 type: string
@@ -512,8 +605,14 @@ content:
             list:
               collapsible:
                 collapsed: true
-                summary: "{fields.title}"
+                summary: "[順:{fields.order}] {fields.title}"
             fields:
+              - name: is_hidden
+                label: 一時非表示（ONにすると生徒の画面から隠れます）
+                type: boolean
+              - name: order
+                label: 表示順番（数字が小さいほど前に表示・空欄可）
+                type: number
               - name: title
                 label: 画像のタイトル
                 type: string
@@ -530,8 +629,14 @@ content:
             list:
               collapsible:
                 collapsed: true
-                summary: "{fields.title}"
+                summary: "[順:{fields.order}] {fields.title}"
             fields:
+              - name: is_hidden
+                label: 一時非表示（ONにすると生徒の画面から隠れます）
+                type: boolean
+              - name: order
+                label: 表示順番（数字が小さいほど前に表示・空欄可）
+                type: number
               - name: badge
                 label: ラベル
                 type: string
@@ -552,8 +657,14 @@ content:
             list:
               collapsible:
                 collapsed: true
-                summary: "{fields.title}"
+                summary: "[順:{fields.order}] {fields.title}"
             fields:
+              - name: is_hidden
+                label: 一時非表示（ONにすると生徒の画面から隠れます）
+                type: boolean
+              - name: order
+                label: 表示順番（数字が小さいほど前に表示・空欄可）
+                type: number
               - name: kind
                 label: 種類を選択
                 type: select
@@ -580,8 +691,14 @@ content:
             list:
               collapsible:
                 collapsed: true
-                summary: "{fields.title}"
+                summary: "[順:{fields.order}] {fields.title}"
             fields:
+              - name: is_hidden
+                label: 一時非表示（ONにすると生徒の画面から隠れます）
+                type: boolean
+              - name: order
+                label: 表示順番（数字が小さいほど前に表示・空欄可）
+                type: number
               - name: badge
                 label: ラベル
                 type: string
@@ -602,8 +719,14 @@ content:
             list:
               collapsible:
                 collapsed: true
-                summary: "{fields.title}"
+                summary: "[順:{fields.order}] {fields.title}"
             fields:
+              - name: is_hidden
+                label: 一時非表示（ONにすると生徒の画面から隠れます）
+                type: boolean
+              - name: order
+                label: 表示順番（数字が小さいほど前に表示・空欄可）
+                type: number
               - name: language
                 label: 言語（例：Python / JavaScript / HTML）
                 type: string
@@ -611,6 +734,181 @@ content:
                 label: コードのタイトル
                 type: string
                 default: サンプルコード
+              - name: code
+                label: プログラムコード本体
+                type: text
+
+  - name: teacher
+    label: 5. 教員用（パスワード保護）
+    type: file
+    path: teacher.json
+    fields:
+      - name: zones
+        label: 教員用資料・指導案一覧（教員用パスワード認証後に表示されます）
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.zone_title}（{fields.field}）"
+        fields:
+          - name: is_hidden
+            label: 一時非表示（ONにすると完全に隠れます）
+            type: boolean
+          - name: is_done
+            label: 完了済み（ONにすると下の「完了済みゾーン」に移動します）
+            type: boolean
+          - name: zone_title
+            label: ゾーン名・タイトル
+            type: string
+          - name: field
+            label: 分野・区分
+            type: select
+            options:
+              values:
+                - 材料と加工の技術
+                - エネルギー変換の技術
+                - 生物育成の技術
+                - 情報の技術
+                - 指導案・評価・校務
+                - 共通・ガイダンス
+          - name: instruction
+            label: メモ・備忘録（任意）
+            type: text
+          - name: image_items
+            label: 【画像・写真】JPG/PNG画像を登録
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "[順:{fields.order}] {fields.title}"
+            fields:
+              - name: is_hidden
+                label: 一時非表示（ONにすると隠れます）
+                type: boolean
+              - name: order
+                label: 表示順番（数字が小さいほど前に表示・空欄可）
+                type: number
+              - name: title
+                label: 画像のタイトル
+                type: string
+                default: 資料画像
+              - name: description
+                label: 補足説明（任意）
+                type: string
+              - name: image_file
+                label: 画像ファイルを選択（.jpg / .png）
+                type: image
+          - name: app_items
+            label: 【自作HTMLアプリ】.htmlファイルを登録
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "[順:{fields.order}] {fields.title}"
+            fields:
+              - name: is_hidden
+                label: 一時非表示（ONにすると隠れます）
+                type: boolean
+              - name: order
+                label: 表示順番（数字が小さいほど前に表示・空欄可）
+                type: number
+              - name: badge
+                label: ラベル
+                type: string
+                default: 自作HTMLアプリ
+              - name: title
+                label: アプリのタイトル
+                type: string
+                default: 教員用ツール
+              - name: description
+                label: 説明文（任意）
+                type: string
+              - name: html_file
+                label: HTMLファイルを選択（.html）
+                type: file
+          - name: web_items
+            label: 【外部リンク・提出管理URL】URLを貼る項目
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "[順:{fields.order}] {fields.title}"
+            fields:
+              - name: is_hidden
+                label: 一時非表示（ONにすると隠れます）
+                type: boolean
+              - name: order
+                label: 表示順番（数字が小さいほど前に表示・空欄可）
+                type: number
+              - name: kind
+                label: 種類を選択
+                type: select
+                default: 参考ページ
+                options:
+                  values:
+                    - 学習サイト・アプリ
+                    - 解説動画
+                    - 課題提出・アンケート
+                    - 参考ページ
+              - name: title
+                label: 表示タイトル
+                type: string
+                default: 管理リンク
+              - name: url
+                label: URL（https://...）
+                type: string
+              - name: description
+                label: 補足説明（任意）
+                type: string
+          - name: pdf_items
+            label: 【指導案・模範解答・PDF】PDFファイルを登録
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "[順:{fields.order}] {fields.title}"
+            fields:
+              - name: is_hidden
+                label: 一時非表示（ONにすると隠れます）
+                type: boolean
+              - name: order
+                label: 表示順番（数字が小さいほど前に表示・空欄可）
+                type: number
+              - name: badge
+                label: ラベル
+                type: string
+                default: 教員資料
+              - name: title
+                label: 資料名
+                type: string
+                default: 指導資料
+              - name: description
+                label: 補足説明（任意）
+                type: string
+              - name: file
+                label: PDFファイルを選択
+                type: file
+          - name: code_items
+            label: 【サンプルコード・解答例】プログラム文
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "[順:{fields.order}] {fields.title}"
+            fields:
+              - name: is_hidden
+                label: 一時非表示（ONにすると隠れます）
+                type: boolean
+              - name: order
+                label: 表示順番（数字が小さいほど前に表示・空欄可）
+                type: number
+              - name: language
+                label: 言語（例：Python / JavaScript / HTML）
+                type: string
+              - name: title
+                label: コードのタイトル
+                type: string
+                default: 解答コード
               - name: code
                 label: プログラムコード本体
                 type: text
