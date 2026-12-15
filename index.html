@@ -6,18 +6,20 @@
   <title>技術科授業サイト</title>
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #f3f7f4;
       --surface: #ffffff;
-      --primary: #1e3a8a;
-      --primary-light: #eff6ff;
-      --accent: #0284c7;
-      --teacher: #7c2d12;
-      --teacher-bg: #fff7ed;
+      --primary: #15803d;
+      --primary-dark: #14532d;
+      --primary-light: #dcfce7;
+      --accent: #0d9488;
+      --teacher: #9a3412;
+      --teacher-bg: #ffedd5;
       --text: #1e293b;
       --muted: #64748b;
-      --border: #e2e8f0;
+      --border: #d1fae5;
+      --border-neutral: #e2e8f0;
       --radius: 12px;
-      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow: 0 2px 8px rgba(20, 83, 45, 0.06);
     }
 
     * {
@@ -38,7 +40,7 @@
     .lock-overlay {
       position: fixed;
       inset: 0;
-      background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+      background: linear-gradient(135deg, #14532d 0%, #064e3b 100%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -63,7 +65,7 @@
 
     .lock-box h2 {
       font-size: 1.3rem;
-      color: var(--primary);
+      color: var(--primary-dark);
       margin-bottom: 8px;
     }
 
@@ -81,7 +83,7 @@
       width: 100%;
       padding: 12px 14px;
       font-size: 1.05rem;
-      border: 2px solid var(--border);
+      border: 2px solid var(--border-neutral);
       border-radius: 8px;
       margin-bottom: 12px;
       text-align: center;
@@ -89,7 +91,7 @@
 
     .lock-box input:focus {
       outline: none;
-      border-color: var(--accent);
+      border-color: var(--primary);
     }
 
     .lock-btn-row {
@@ -127,10 +129,10 @@
 
     /* ヘッダー */
     header {
-      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      background: linear-gradient(135deg, #166534 0%, #15803d 100%);
       color: #fff;
       padding: 24px 20px 20px;
-      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.15);
+      box-shadow: 0 4px 12px rgba(20, 83, 45, 0.16);
     }
 
     .header-inner {
@@ -146,7 +148,7 @@
 
     header p {
       font-size: 0.92rem;
-      opacity: 0.9;
+      opacity: 0.92;
       margin-top: 4px;
     }
 
@@ -212,7 +214,7 @@
       min-width: 110px;
       padding: 12px 14px;
       background: var(--surface);
-      border: 2px solid var(--border);
+      border: 2px solid var(--border-neutral);
       border-radius: var(--radius);
       font-size: 0.98rem;
       font-weight: 700;
@@ -222,7 +224,7 @@
     }
 
     .tab-btn:hover {
-      border-color: var(--accent);
+      border-color: var(--primary);
     }
 
     .tab-btn.active {
@@ -243,10 +245,10 @@
       border-color: var(--teacher);
     }
 
-    /* 授業ゾーン（折りたたみ式） */
+    /* 授業ゾーン（折りたたみ式・初期状態はすべて閉じる） */
     .zone-card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-neutral);
       border-radius: var(--radius);
       margin-bottom: 14px;
       box-shadow: var(--shadow);
@@ -275,7 +277,11 @@
     }
 
     .zone-header:hover {
-      background: #f8fafc;
+      background: #f0fdf4;
+    }
+
+    .zone-card.done-zone .zone-header:hover {
+      background: #f1f5f9;
     }
 
     .zone-title-wrap {
@@ -310,7 +316,7 @@
     .zone-field {
       font-size: 0.78rem;
       background: var(--primary-light);
-      color: var(--primary);
+      color: var(--primary-dark);
       padding: 3px 9px;
       border-radius: 6px;
       font-weight: 600;
@@ -334,7 +340,7 @@
     .zone-body {
       display: none;
       padding: 0 20px 20px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--border-neutral);
     }
 
     .zone-card.open .zone-body {
@@ -342,7 +348,8 @@
     }
 
     .zone-instruction {
-      background: #f1f5f9;
+      background: #f0fdf4;
+      border-left: 4px solid var(--primary);
       padding: 12px 15px;
       border-radius: 8px;
       font-size: 0.94rem;
@@ -359,7 +366,7 @@
     }
 
     .res-card {
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-neutral);
       border-radius: 10px;
       padding: 14px;
       background: #fff;
@@ -372,7 +379,7 @@
 
     .res-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 6px 16px rgba(20, 83, 45, 0.08);
     }
 
     .res-badge {
@@ -406,7 +413,7 @@
       height: 140px;
       object-fit: cover;
       border-radius: 6px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-neutral);
       cursor: zoom-in;
       margin-top: 6px;
     }
@@ -449,7 +456,7 @@
     }
 
     .copy-btn {
-      background: #3b82f6;
+      background: var(--primary);
       color: #fff;
       border: none;
       padding: 4px 10px;
@@ -482,7 +489,7 @@
       content: "";
       flex: 1;
       height: 1px;
-      background: var(--border);
+      background: var(--border-neutral);
     }
 
     /* 画像拡大モーダル */
@@ -511,7 +518,7 @@
       color: var(--muted);
       background: var(--surface);
       border-radius: var(--radius);
-      border: 1px dashed var(--border);
+      border: 1px dashed var(--border-neutral);
     }
   </style>
 </head>
@@ -758,8 +765,9 @@
       let html = "";
       let seq = 1;
 
-      activeZones.forEach((z, idx) => {
-        html += buildZoneHTML(z, seq++, idx === 0, false);
+      // 初期状態はすべて閉じた状態（false）で描画
+      activeZones.forEach(z => {
+        html += buildZoneHTML(z, seq++, false, false);
       });
 
       if (doneZones.length > 0) {
