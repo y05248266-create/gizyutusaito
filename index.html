@@ -1,1145 +1,919 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>技術科授業サイト</title>
   <style>
     :root {
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --primary-light: #f0fdfa;
-      --tool-accent: #334155;
-      --purple: #7c3aed;
-      --purple-light: #f5f3ff;
-      --green: #059669;
-      --green-light: #ecfdf5;
-      --blue: #0284c7;
-      --blue-light: #f0f9ff;
-      --red: #dc2626;
-      --red-light: #fef2f2;
-      --amber: #d97706;
-      --amber-light: #fffbeb;
-      --text-main: #1e293b;
-      --text-sub: #475569;
-      --bg-body: #f1f5f9;
-      --bg-card: #ffffff;
-      --border: #cbd5e1;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
-      margin: 0;
-      padding: 0;
-      background-color: var(--bg-body);
-      color: var(--text-main);
-      line-height: 1.65;
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0284c7;
+      --teacher: #7c2d12;
+      --teacher-bg: #fff7ed;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
     }
 
-    /* パスワードロック画面 */
-    #lock-screen {
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    /* パスワードロックモーダル（生徒用・教員用共通） */
+    .lock-overlay {
       position: fixed;
       inset: 0;
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
       z-index: 9999;
+      padding: 20px;
     }
+
+    .lock-overlay.teacher-mode {
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(4px);
+    }
+
     .lock-box {
-      background: #ffffff;
-      padding: 36px 28px;
-      border-radius: 14px;
-      max-width: 400px;
+      background: #fff;
+      padding: 32px 28px;
+      border-radius: 16px;
       width: 100%;
+      max-width: 380px;
       text-align: center;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
     }
-    .lock-box h2 { margin: 0 0 10px; font-size: 1.25rem; color: #0f172a; }
-    .lock-box p { font-size: 0.9rem; color: var(--text-sub); margin: 0 0 20px; }
-    .lock-input {
+
+    .lock-box h2 {
+      font-size: 1.3rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .lock-overlay.teacher-mode .lock-box h2 {
+      color: var(--teacher);
+    }
+
+    .lock-box p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .lock-box input {
       width: 100%;
       padding: 12px 14px;
-      font-size: 1rem;
+      font-size: 1.05rem;
       border: 2px solid var(--border);
       border-radius: 8px;
       margin-bottom: 12px;
       text-align: center;
     }
-    .lock-input:focus { outline: none; border-color: var(--primary); }
-    .lock-btn {
-      width: 100%;
+
+    .lock-box input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .lock-btn-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .lock-box button {
+      flex: 1;
       padding: 12px;
       background: var(--primary);
       color: #fff;
       border: none;
       border-radius: 8px;
       font-size: 1rem;
-      font-weight: bold;
+      font-weight: 700;
       cursor: pointer;
     }
-    .lock-btn:hover { background: var(--primary-dark); }
-    .lock-error { color: #dc2626; font-size: 0.85rem; margin-top: 10px; min-height: 1.2em; }
 
-    /* HTMLアプリ実行モーダル */
-    #app-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.78);
-      display: none;
-      flex-direction: column;
-      z-index: 8000;
-      padding: 12px;
+    .lock-overlay.teacher-mode .lock-box button.primary-action {
+      background: var(--teacher);
     }
-    .app-modal-window {
-      background: #ffffff;
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-      height: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+
+    .lock-box button.cancel-action {
+      background: #e2e8f0;
+      color: #334155;
     }
-    .app-modal-bar {
-      background: #0f172a;
-      color: #ffffff;
-      padding: 10px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .app-modal-title {
-      font-weight: bold;
-      font-size: 1rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .app-modal-actions {
-      display: flex;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-    .modal-btn-newtab {
-      background: #334155;
-      color: #fff;
-      text-decoration: none;
-      padding: 7px 12px;
-      border-radius: 6px;
-      font-size: 0.82rem;
-      font-weight: bold;
-      display: inline-block;
-    }
-    .modal-btn-newtab:hover { background: #475569; }
-    .modal-btn-close {
-      background: #dc2626;
-      color: #fff;
-      border: none;
-      padding: 7px 14px;
-      border-radius: 6px;
+
+    .lock-error {
+      color: #dc2626;
       font-size: 0.85rem;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .modal-btn-close:hover { background: #b91c1c; }
-    #app-iframe {
-      flex: 1;
-      width: 100%;
-      border: none;
-      background: #ffffff;
-    }
-
-    /* 画像拡大モーダル */
-    #image-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.88);
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      z-index: 8500;
-      padding: 16px;
-    }
-    .img-modal-header {
-      width: 100%;
-      max-width: 1100px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: #fff;
-      margin-bottom: 10px;
-    }
-    #img-modal-view {
-      max-width: 100%;
-      max-height: 82vh;
-      border-radius: 8px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-      background: #fff;
+      margin-top: 10px;
+      min-height: 1.2em;
     }
 
     /* ヘッダー */
     header {
-      background: linear-gradient(135deg, #0f172a 0%, var(--primary-dark) 100%);
-      color: #ffffff;
-      padding: 30px 20px 44px;
-      text-align: center;
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #fff;
+      padding: 24px 20px 20px;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.15);
     }
-    header h1 { margin: 0 0 6px; font-size: 1.7rem; letter-spacing: 0.03em; }
-    header p { margin: 0; opacity: 0.9; font-size: 0.92rem; }
 
-    main {
-      max-width: 920px;
-      margin: -24px auto 60px;
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    header p {
+      font-size: 0.92rem;
+      opacity: 0.9;
+      margin-top: 4px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 20px auto 0;
       padding: 0 16px;
     }
 
-    /* 1. 一番上の連絡事項ボックス */
-    .notice-card {
-      background: var(--bg-card);
-      border-radius: 12px;
-      padding: 20px 24px;
-      margin-bottom: 22px;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.07);
-      border-left: 6px solid var(--primary);
+    /* お知らせ */
+    .notice-area {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 5px solid #f59e0b;
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 20px;
     }
-    .notice-header {
-      font-size: 1.1rem;
-      font-weight: bold;
-      color: var(--primary-dark);
-      margin: 0 0 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+
+    .notice-area h2 {
+      font-size: 0.95rem;
+      color: #b45309;
+      margin-bottom: 8px;
     }
-    .notice-list { list-style: none; padding: 0; margin: 0; }
-    .notice-item { padding: 10px 0; border-bottom: 1px solid #e2e8f0; }
-    .notice-item:first-child { padding-top: 0; }
-    .notice-item:last-child { border-bottom: none; padding-bottom: 0; }
-    .notice-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
-    .notice-date { font-size: 0.82rem; font-weight: bold; color: var(--text-sub); }
-    .badge-important {
+
+    .notice-item {
+      padding: 6px 0;
+      border-top: 1px dashed #fde68a;
+      font-size: 0.92rem;
+    }
+
+    .notice-item:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .notice-date {
+      font-weight: 700;
+      color: #92400e;
+      margin-right: 6px;
+    }
+
+    .badge-imp {
       background: #dc2626;
       color: #fff;
       font-size: 0.72rem;
-      font-weight: bold;
-      padding: 1px 7px;
+      padding: 2px 6px;
       border-radius: 4px;
+      font-weight: 700;
+      margin-right: 6px;
     }
-    .notice-title { font-weight: bold; font-size: 1rem; color: #0f172a; }
-    .notice-body { margin: 4px 0 0; font-size: 0.92rem; color: var(--text-sub); white-space: pre-wrap; }
 
-    /* 2. 学年・ツールタブ */
-    .step-row {
+    /* 学年タブ */
+    .tabs {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin: 0 0 6px 4px;
-      flex-wrap: wrap;
-    }
-    .step-label {
-      font-size: 0.85rem;
-      font-weight: bold;
-      color: var(--text-sub);
-    }
-    .jump-done-btn {
-      font-size: 0.8rem;
-      font-weight: bold;
-      color: #475569;
-      background: #e2e8f0;
-      border: 1px solid #cbd5e1;
-      padding: 4px 11px;
-      border-radius: 999px;
-      text-decoration: none;
-      cursor: pointer;
-    }
-    .jump-done-btn:hover { background: #cbd5e1; color: #0f172a; }
-
-    .grade-tab-bar {
-      display: flex;
-      flex-wrap: wrap;
       gap: 8px;
-      background: #cbd5e1;
-      padding: 6px;
-      border-radius: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
     }
-    .grade-tab-btn {
+
+    .tab-btn {
       flex: 1;
-      min-width: 100px;
+      min-width: 110px;
       padding: 12px 14px;
-      border: none;
-      background: rgba(255,255,255,0.65);
-      color: #334155;
-      font-weight: bold;
-      font-size: 1.05rem;
-      border-radius: 8px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
       cursor: pointer;
-      transition: 0.15s;
+      transition: all 0.15s;
     }
-    .grade-tab-btn:hover { background: rgba(255,255,255,0.95); }
-    .grade-tab-btn.active {
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .tab-btn.active {
       background: var(--primary);
-      color: #ffffff;
-      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.35);
-    }
-    .grade-tab-btn.tool-tab {
-      background: rgba(241, 245, 249, 0.85);
-      border: 1px dashed #94a3b8;
-    }
-    .grade-tab-btn.tool-tab.active {
-      background: var(--tool-accent);
-      color: #ffffff;
-      border: 1px solid var(--tool-accent);
-      box-shadow: 0 2px 6px rgba(51, 65, 85, 0.35);
+      color: #fff;
+      border-color: var(--primary);
     }
 
-    /* 分野フィルターチップ */
-    .field-filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
-    .field-chip {
-      padding: 6px 13px;
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      color: #334155;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: bold;
-      cursor: pointer;
+    .tab-btn.teacher-tab {
+      border-color: #fed7aa;
+      color: var(--teacher);
+      background: var(--teacher-bg);
     }
-    .field-chip:hover { background: #e2e8f0; }
-    .field-chip.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
 
-    /* 3. 番号ゾーンカード（常に初期状態は閉じる） */
-    .zones-container { display: grid; gap: 14px; }
+    .tab-btn.teacher-tab.active {
+      background: var(--teacher);
+      color: #fff;
+      border-color: var(--teacher);
+    }
+
+    /* 授業ゾーン（折りたたみ式） */
     .zone-card {
-      background: #ffffff;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
       overflow: hidden;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
-      transition: opacity 0.2s;
-    }
-    .zone-card.is-expanded {
-      border: 2px solid var(--primary);
-      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.1);
     }
 
-    /* 授業済みカード（薄く落ち着いた表示） */
-    .zone-card.is-done {
-      opacity: 0.65;
+    .zone-card.done-zone {
+      opacity: 0.72;
       background: #f8fafc;
-      border-color: #cbd5e1;
-    }
-    .zone-card.is-done:hover,
-    .zone-card.is-done.is-expanded {
-      opacity: 1;
-    }
-    .zone-card.is-done .zone-header {
-      background: #f8fafc;
-    }
-    .zone-card.is-done .zone-num-badge {
-      background: #94a3b8;
-    }
-    .zone-card.is-done .zone-toggle-icon {
-      color: #475569;
-      background: #e2e8f0;
-    }
-    .done-badge {
-      display: inline-block;
-      background: #e2e8f0;
-      color: #475569;
-      font-size: 0.72rem;
-      font-weight: bold;
-      padding: 1px 7px;
-      border-radius: 4px;
-      margin-left: 6px;
-      vertical-align: middle;
-    }
-
-    /* 授業済みセクション区切り */
-    .done-section {
-      margin-top: 34px;
-      padding-top: 20px;
-      border-top: 2px dashed #cbd5e1;
-    }
-    .done-section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      padding: 0 4px;
-    }
-    .done-section-title {
-      font-size: 0.95rem;
-      font-weight: bold;
-      color: #475569;
     }
 
     .zone-header {
-      padding: 15px 20px;
-      background: #ffffff;
+      padding: 16px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       cursor: pointer;
       user-select: none;
+      background: #fff;
+      transition: background 0.15s;
     }
-    .zone-header:hover { background: #f8fafc; }
-    .zone-left { display: flex; align-items: center; gap: 14px; flex: 1; }
-    .zone-num-badge {
-      min-width: 46px;
-      height: 46px;
-      padding: 0 10px;
-      background: var(--primary);
-      color: #ffffff;
-      font-size: 1.25rem;
-      font-weight: bold;
-      border-radius: 10px;
+
+    .zone-card.done-zone .zone-header {
+      background: #f8fafc;
+    }
+
+    .zone-header:hover {
+      background: #f8fafc;
+    }
+
+    .zone-title-wrap {
       display: flex;
       align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      gap: 10px;
+      flex-wrap: wrap;
     }
-    .zone-title-area { flex: 1; }
-    .zone-field-tag {
-      display: inline-block;
-      font-size: 0.74rem;
-      font-weight: bold;
-      padding: 1px 8px;
-      border-radius: 4px;
-      margin-bottom: 3px;
-    }
-    .theme-material { background: #fef3c7; color: #92400e; }
-    .theme-energy   { background: #ffedd5; color: #9a3412; }
-    .theme-bio      { background: #dcfce7; color: #166534; }
-    .theme-info     { background: #e0f2fe; color: #075985; }
-    .theme-common   { background: #e2e8f0; color: #334155; }
 
-    .zone-title { font-size: 1.12rem; font-weight: bold; color: #0f172a; margin: 0; }
-    .zone-count-info { font-size: 0.8rem; color: var(--text-sub); margin-top: 2px; }
+    .zone-num {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .teacher-view .zone-num {
+      background: var(--teacher);
+    }
+
+    .zone-card.done-zone .zone-num {
+      background: #64748b;
+    }
+
+    .zone-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+
+    .zone-field {
+      font-size: 0.78rem;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .teacher-view .zone-field {
+      background: var(--teacher-bg);
+      color: var(--teacher);
+    }
+
     .zone-toggle-icon {
       font-size: 0.9rem;
-      font-weight: bold;
-      color: var(--primary);
-      background: var(--primary-light);
-      padding: 6px 12px;
-      border-radius: 6px;
-      white-space: nowrap;
+      color: var(--muted);
+      transition: transform 0.2s;
     }
 
-    /* ゾーンの中身 */
-    .zone-body {
-      display: none !important;
-      padding: 0 20px 20px;
-      border-top: 1px solid #e2e8f0;
-      background: #fafafa;
+    .zone-card.open .zone-toggle-icon {
+      transform: rotate(180deg);
     }
-    .zone-card.is-expanded .zone-body {
-      display: block !important;
+
+    .zone-body {
+      display: none;
+      padding: 0 20px 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .zone-card.open .zone-body {
+      display: block;
     }
 
     .zone-instruction {
-      background: #fffbeb;
-      border-left: 4px solid #f59e0b;
-      padding: 12px 14px;
-      border-radius: 6px;
-      font-size: 0.92rem;
-      margin: 16px 0;
+      background: #f1f5f9;
+      padding: 12px 15px;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      margin-top: 14px;
       white-space: pre-wrap;
     }
 
-    /* 見本画像カード */
-    .image-grid {
+    /* リソースカードグリッド */
+    .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 12px;
-      margin-top: 14px;
-    }
-    .img-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--green);
-      border-radius: 9px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-    .img-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    }
-    .img-card img {
-      width: 100%;
-      height: 150px;
-      object-fit: cover;
-      display: block;
-      background: #e2e8f0;
-    }
-    .img-card-body { padding: 10px 12px; }
-    .img-card-title { font-weight: bold; font-size: 0.95rem; color: #0f172a; }
-    .img-card-desc { font-size: 0.8rem; color: var(--text-sub); margin-top: 2px; }
-
-    .resource-list { display: grid; gap: 10px; margin-top: 14px; }
-    .res-card {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 14px;
-      padding: 13px 16px;
-      background: #ffffff;
+      margin-top: 16px;
+    }
+
+    .res-card {
       border: 1px solid var(--border);
-      border-radius: 9px;
-      text-decoration: none;
-      color: inherit;
-      transition: 0.15s;
-      cursor: pointer;
+      border-radius: 10px;
+      padding: 14px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.15s, box-shadow 0.15s;
     }
+
     .res-card:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
     }
-    .res-card.app-card {
-      border-left: 4px solid var(--purple);
-      background: #fdfcff;
-    }
+
     .res-badge {
       display: inline-block;
       font-size: 0.74rem;
-      font-weight: bold;
+      font-weight: 700;
       padding: 2px 8px;
-      border-radius: 4px;
-      margin-bottom: 4px;
+      border-radius: 5px;
+      margin-bottom: 6px;
     }
-    .kind-app    { background: var(--purple-light); color: var(--purple); border: 1px solid #ddd6fe; }
-    .kind-web    { background: var(--blue-light); color: var(--blue); border: 1px solid #bae6fd; }
-    .kind-video  { background: var(--red-light); color: var(--red); border: 1px solid #fecaca; }
-    .kind-submit { background: var(--amber-light); color: var(--amber); border: 1px solid #fde68a; }
-    .kind-pdf    { background: var(--primary-light); color: var(--primary-dark); border: 1px solid #99f6e4; }
+
+    .badge-app { background: #dcfce7; color: #166534; }
+    .badge-web { background: #e0f2fe; color: #075985; }
+    .badge-pdf { background: #fee2e2; color: #991b1b; }
+    .badge-img { background: #f3e8ff; color: #6b21a8; }
+
+    .res-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .res-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .res-thumb {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+      margin-top: 6px;
+    }
 
     .res-btn {
-      color: #ffffff;
-      font-size: 0.84rem;
-      font-weight: bold;
-      padding: 8px 14px;
-      border-radius: 6px;
-      white-space: nowrap;
+      display: block;
+      text-align: center;
+      padding: 9px 12px;
+      border-radius: 7px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
       border: none;
+      width: 100%;
     }
-    .btn-app    { background: var(--purple); }
-    .btn-web    { background: var(--blue); }
-    .btn-video  { background: var(--red); }
-    .btn-submit { background: var(--amber); }
-    .btn-pdf    { background: var(--primary); }
 
-    .res-info { flex: 1; text-align: left; }
-    .res-title { font-weight: bold; font-size: 1rem; color: #0f172a; }
-    .res-desc { font-size: 0.84rem; color: var(--text-sub); margin-top: 2px; }
+    .btn-app { background: #16a34a; color: #fff; }
+    .btn-web { background: #0284c7; color: #fff; }
+    .btn-pdf { background: #dc2626; color: #fff; }
+    .btn-img { background: #7e22ce; color: #fff; }
 
     /* サンプルコード */
-    .code-card {
-      border: 1px solid var(--border);
-      border-radius: 9px;
+    .code-box {
+      margin-top: 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
       overflow: hidden;
-      background: #ffffff;
+      background: #0f172a;
+      color: #f8fafc;
     }
+
     .code-header {
-      padding: 9px 14px;
-      background: #e2e8f0;
+      background: #1e293b;
+      padding: 8px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      font-size: 0.85rem;
     }
-    .code-lang {
-      background: #334155;
-      color: #fff;
-      font-size: 0.72rem;
-      padding: 2px 7px;
-      border-radius: 4px;
-      margin-right: 8px;
-    }
+
     .copy-btn {
-      background: #0f172a;
+      background: #3b82f6;
       color: #fff;
       border: none;
-      padding: 5px 11px;
+      padding: 4px 10px;
       border-radius: 5px;
-      font-size: 0.78rem;
-      font-weight: bold;
+      font-size: 0.8rem;
+      font-weight: 700;
       cursor: pointer;
     }
-    pre {
-      margin: 0;
-      padding: 12px 14px;
-      background: #1e293b;
-      color: #f8fafc;
+
+    .code-box pre {
+      padding: 14px;
       overflow-x: auto;
-      font-family: Consolas, Monaco, monospace;
-      font-size: 0.86rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+      line-height: 1.5;
     }
 
-    .empty-msg { color: var(--text-sub); font-size: 0.9rem; margin: 12px 0 0; }
-    footer { text-align: center; color: var(--text-sub); font-size: 0.8rem; padding-bottom: 30px; }
+    /* 授業済みセクション区切り */
+    .done-section-title {
+      margin: 28px 0 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-    @media (max-width: 600px) {
-      .res-card { flex-direction: column; align-items: flex-start; }
-      .res-btn { width: 100%; text-align: center; }
-      .zone-header { padding: 14px; }
-      #app-modal { padding: 0; }
-      .app-modal-window { border-radius: 0; }
+    .done-section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* 画像拡大モーダル */
+    #img-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+
+    #img-modal img {
+      max-width: 95%;
+      max-height: 90vh;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .empty-msg {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
     }
   </style>
 </head>
 <body>
 
-  <!-- パスワード認証画面 -->
-  <div id="lock-screen" style="display:none;">
+  <!-- 生徒用パスワードロック -->
+  <div id="lock-screen" class="lock-overlay" style="display:none;">
     <div class="lock-box">
-      <h2>技術科授業サイト 認証</h2>
-      <p>授業で伝えられたパスワードを入力してください。</p>
-      <input type="password" id="pw-input" class="lock-input" placeholder="パスワードを入力" autocomplete="off">
-      <button id="pw-submit" class="lock-btn">入室する</button>
-      <div id="pw-error" class="lock-error"></div>
+      <h2>🔒 技術科授業サイト</h2>
+      <p>授業で伝えたパスワードを入力してください</p>
+      <input type="password" id="pw-input" placeholder="パスワード" />
+      <button id="pw-submit">入室する</button>
+      <div class="lock-error" id="pw-error"></div>
     </div>
   </div>
 
-  <!-- 自作HTMLアプリ実行モーダル -->
-  <div id="app-modal">
-    <div class="app-modal-window">
-      <div class="app-modal-bar">
-        <div class="app-modal-title" id="modal-app-title">学習アプリ</div>
-        <div class="app-modal-actions">
-          <a class="modal-btn-newtab" id="modal-newtab-link" href="#" target="_blank" rel="noopener noreferrer">別タブで開く ↗</a>
-          <button class="modal-btn-close" id="modal-close-btn">✕ 閉じる</button>
-        </div>
+  <!-- 教員用パスワードロック -->
+  <div id="teacher-lock-screen" class="lock-overlay teacher-mode" style="display:none;">
+    <div class="lock-box">
+      <h2>🔑 教員用ページ認証</h2>
+      <p>教員用パスワードを入力してください</p>
+      <input type="password" id="teacher-pw-input" placeholder="教員用パスワード" />
+      <div class="lock-btn-row">
+        <button id="teacher-pw-cancel" class="cancel-action" type="button">戻る</button>
+        <button id="teacher-pw-submit" class="primary-action" type="button">認証する</button>
       </div>
-      <iframe id="app-iframe" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-same-origin"></iframe>
+      <div class="lock-error" id="teacher-pw-error"></div>
     </div>
   </div>
 
-  <!-- 見本画像拡大モーダル -->
-  <div id="image-modal">
-    <div class="img-modal-header">
-      <strong id="img-modal-title">見本画像</strong>
-      <button class="modal-btn-close" id="img-modal-close">✕ 閉じる</button>
+  <header>
+    <div class="header-inner">
+      <h1 id="site-title">技術科授業サイト</h1>
+      <p id="site-subtitle">授業プリント・学習アプリ・参考資料まとめ</p>
     </div>
-    <img id="img-modal-view" src="" alt="拡大画像">
-  </div>
+  </header>
 
-  <!-- メイン画面 -->
-  <div id="app-content" style="display:none;">
-    <header id="page-top">
-      <h1 id="site-title">読み込み中...</h1>
-      <p id="site-subtitle"></p>
-    </header>
+  <main class="container">
+    <section id="notice-container" class="notice-area" style="display:none;">
+      <h2>📢 連絡事項・お知らせ</h2>
+      <div id="notice-list"></div>
+    </section>
 
-    <main>
-      <!-- 1. 一番上の連絡事項 -->
-      <div class="notice-card" id="notice-card">
-        <div class="notice-header">📢 連絡事項</div>
-        <ul class="notice-list" id="notice-list"></ul>
-      </div>
+    <nav class="tabs">
+      <button class="tab-btn active" data-grade="grade1">1年生</button>
+      <button class="tab-btn" data-grade="grade2">2年生</button>
+      <button class="tab-btn" data-grade="grade3">3年生</button>
+      <button class="tab-btn" data-grade="tools">その他・ツール</button>
+      <button class="tab-btn teacher-tab" data-grade="teacher">🔑 教員用</button>
+    </nav>
 
-      <!-- 2. 学年・ツール選択タブ -->
-      <div class="step-row">
-        <div class="step-label">▼ 1. 自分の学年を選んでください</div>
-      </div>
-      <div class="grade-tab-bar" id="grade-tab-bar"></div>
+    <div id="zones-container"></div>
+  </main>
 
-      <!-- 分野絞り込み -->
-      <div class="field-filter-bar" id="field-filter-bar" style="display:none;"></div>
-
-      <!-- 3. 進行中の番号ゾーン一覧 -->
-      <div class="step-row" id="zone-step-row">
-        <div class="step-label">▼ 2. 先生から指示された「番号のゾーン」をタップして開いてください</div>
-        <a href="#done-zone-section" class="jump-done-btn" id="jump-done-btn" style="display:none;">📁 授業済みへ移動 ↓</a>
-      </div>
-      <div class="zones-container" id="zones-container"></div>
-
-      <!-- 4. 授業済みゾーン一覧 -->
-      <div class="done-section" id="done-zone-section" style="display:none;">
-        <div class="done-section-header">
-          <div class="done-section-title" id="done-section-title">📁 授業済みの単元</div>
-          <a href="#page-top" class="jump-done-btn">▲ 一番上へ戻る</a>
-        </div>
-        <div class="zones-container" id="done-zones-container"></div>
-      </div>
-    </main>
-
-    <footer>
-      <span id="footer-title"></span>
-    </footer>
+  <!-- 画像拡大モーダル -->
+  <div id="img-modal" onclick="this.style.display='none'">
+    <img id="img-modal-target" src="" alt="拡大画像" />
   </div>
 
   <script>
-    const GRADE_STORAGE_KEY = 'tech_portal_selected_grade_name';
-    const GRADE_FILES = [
-      { name: '1年', file: 'grade1.json', isTool: false },
-      { name: '2年', file: 'grade2.json', isTool: false },
-      { name: '3年', file: 'grade3.json', isTool: false },
-      { name: 'その他・ツール', file: 'tools.json', isTool: true }
-    ];
+    const GRADE_FILES = {
+      grade1: "grade1.json",
+      grade2: "grade2.json",
+      grade3: "grade3.json",
+      tools: "tools.json",
+      teacher: "teacher.json"
+    };
 
-    let commonData = null;
-    let gradesList = [];
-    let selectedGradeIdx = 0;
-    let selectedField = 'すべて';
+    let currentGrade = "grade1";
+    let studentPassword = "";
+    let teacherPassword = "";
+    const cache = {};
 
-    const appModal = document.getElementById('app-modal');
-    const appIframe = document.getElementById('app-iframe');
-    const modalTitle = document.getElementById('modal-app-title');
-    const modalNewTabLink = document.getElementById('modal-newtab-link');
-
-    document.getElementById('modal-close-btn').addEventListener('click', () => {
-      appModal.style.display = 'none';
-      appIframe.src = 'about:blank';
-    });
-
-    function openHtmlAppFile(title, fileUrl) {
-      modalTitle.textContent = title || '学習アプリ';
-      modalNewTabLink.href = fileUrl;
-      appIframe.src = fileUrl;
-      appModal.style.display = 'flex';
+    function esc(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
-    const imgModal = document.getElementById('image-modal');
-    const imgModalView = document.getElementById('img-modal-view');
-    const imgModalTitle = document.getElementById('img-modal-title');
-
-    document.getElementById('img-modal-close').addEventListener('click', () => {
-      imgModal.style.display = 'none';
-      imgModalView.src = '';
-    });
-    imgModal.addEventListener('click', (e) => {
-      if (e.target === imgModal) {
-        imgModal.style.display = 'none';
-        imgModalView.src = '';
-      }
-    });
-
-    function openImageModal(title, imgUrl) {
-      imgModalTitle.textContent = title || '見本画像';
-      imgModalView.src = imgUrl;
-      imgModal.style.display = 'flex';
+    function encodeFilePath(path) {
+      if (!path) return "";
+      return path.split("/").map(encodeURIComponent).join("/");
     }
 
-    const cacheBuster = '?v=' + new Date().getTime();
+    function getOrder(item) {
+      const n = Number(item.order);
+      return Number.isFinite(n) && item.order !== "" && item.order !== null && item.order !== undefined ? n : 100;
+    }
 
-    Promise.all([
-      fetch('data.json' + cacheBuster).then(r => r.ok ? r.json() : {}),
-      ...GRADE_FILES.map(g =>
-        fetch(g.file + cacheBuster)
-          .then(r => r.ok ? r.json() : { zones: [] })
-          .catch(() => ({ zones: [] }))
-      )
-    ])
-    .then(([common, g1, g2, g3, tools]) => {
-      commonData = common;
-      const loadedGrades = [g1, g2, g3, tools];
-      const legacyGrades = common.grades || [];
-
-      gradesList = GRADE_FILES.map((meta, idx) => {
-        let zones = loadedGrades[idx].zones || [];
-        if (zones.length === 0 && legacyGrades[idx] && legacyGrades[idx].zones) {
-          zones = legacyGrades[idx].zones;
+    async function init() {
+      try {
+        const res = await fetch("data.json?t=" + Date.now());
+        if (res.ok) {
+          const common = await res.json();
+          if (common.site_title) {
+            document.getElementById("site-title").textContent = common.site_title;
+            document.title = common.site_title;
+          }
+          if (common.site_subtitle) {
+            document.getElementById("site-subtitle").textContent = common.site_subtitle;
+          }
+          studentPassword = common.password || "";
+          teacherPassword = common.teacher_password || studentPassword;
+          checkStudentPassword(studentPassword);
+          renderNotices(common.notices || []);
         }
-        return {
-          grade_name: meta.name,
-          isTool: meta.isTool,
-          zones: zones
-        };
-      });
-
-      initAuth(commonData);
-    })
-    .catch(() => {
-      document.getElementById('app-content').style.display = 'block';
-      document.getElementById('site-title').textContent = '読み込みエラー';
-    });
-
-    function initAuth(data) {
-      const pw = (data.password || '').trim();
-      const storageKey = 'tech_portal_auth_' + btoa(encodeURIComponent(data.site_title || 'site'));
-
-      if (!pw || sessionStorage.getItem(storageKey) === pw) {
-        unlockSite();
-        return;
+      } catch (e) {
+        console.error("共通設定の読み込み失敗:", e);
       }
 
-      const lockScreen = document.getElementById('lock-screen');
-      const pwInput = document.getElementById('pw-input');
-      const pwSubmit = document.getElementById('pw-submit');
-      const pwError = document.getElementById('pw-error');
+      setupTabs();
+      loadGrade(currentGrade);
+    }
 
-      lockScreen.style.display = 'flex';
+    function checkStudentPassword(pw) {
+      if (!pw) return;
+      if (sessionStorage.getItem("tech_site_auth") === pw) return;
 
-      const tryUnlock = () => {
-        if (pwInput.value.trim() === pw) {
-          sessionStorage.setItem(storageKey, pw);
-          lockScreen.style.display = 'none';
-          unlockSite();
+      const lock = document.getElementById("lock-screen");
+      const input = document.getElementById("pw-input");
+      const btn = document.getElementById("pw-submit");
+      const err = document.getElementById("pw-error");
+
+      lock.style.display = "flex";
+
+      const verify = () => {
+        if (input.value === pw) {
+          sessionStorage.setItem("tech_site_auth", pw);
+          lock.style.display = "none";
         } else {
-          pwError.textContent = 'パスワードが違います。もう一度確認してください。';
-          pwInput.value = '';
-          pwInput.focus();
+          err.textContent = "パスワードが違います";
         }
       };
 
-      pwSubmit.addEventListener('click', tryUnlock);
-      pwInput.addEventListener('keypress', e => {
-        if (e.key === 'Enter') tryUnlock();
-      });
+      btn.onclick = verify;
+      input.onkeydown = (e) => { if (e.key === "Enter") verify(); };
     }
 
-    function unlockSite() {
-      document.getElementById('app-content').style.display = 'block';
-      renderAll();
-    }
-
-    function renderAll() {
-      const data = commonData;
-      document.title = data.site_title || '技術科授業サイト';
-      document.getElementById('site-title').textContent = data.site_title || '技術科授業サイト';
-      document.getElementById('site-subtitle').textContent = data.site_subtitle || '';
-      document.getElementById('footer-title').textContent = data.site_title || '技術科授業サイト';
-
-      // 1. 連絡事項
-      const noticeCard = document.getElementById('notice-card');
-      const noticeList = document.getElementById('notice-list');
-      noticeList.innerHTML = '';
-      const notices = (data.notices || []).filter(n => n && (n.title || n.body));
-      if (notices.length === 0) {
-        noticeCard.style.display = 'none';
-      } else {
-        noticeCard.style.display = 'block';
-        notices.forEach(n => {
-          const li = document.createElement('li');
-          li.className = 'notice-item';
-          const impBadge = n.important ? '<span class="badge-important">重要</span>' : '';
-          const dateHtml = n.date ? `<span class="notice-date">${escapeHtml(n.date)}</span>` : '';
-          const bodyHtml = n.body ? `<p class="notice-body">${escapeHtml(n.body)}</p>` : '';
-          li.innerHTML = `
-            <div class="notice-meta">${impBadge}${dateHtml}<span class="notice-title">${escapeHtml(n.title || '')}</span></div>
-            ${bodyHtml}
-          `;
-          noticeList.appendChild(li);
-        });
+    function promptTeacherAuth(onSuccess) {
+      if (!teacherPassword) {
+        onSuccess();
+        return;
+      }
+      if (sessionStorage.getItem("tech_site_teacher_auth") === teacherPassword) {
+        onSuccess();
+        return;
       }
 
-      // 2. 学年・ツールタブ（前回選択した学年を復元）
-      const savedGradeName = localStorage.getItem(GRADE_STORAGE_KEY);
-      if (savedGradeName) {
-        const foundIdx = gradesList.findIndex(g => g.grade_name === savedGradeName);
-        if (foundIdx !== -1) {
-          selectedGradeIdx = foundIdx;
+      const lock = document.getElementById("teacher-lock-screen");
+      const input = document.getElementById("teacher-pw-input");
+      const btn = document.getElementById("teacher-pw-submit");
+      const cancelBtn = document.getElementById("teacher-pw-cancel");
+      const err = document.getElementById("teacher-pw-error");
+
+      input.value = "";
+      err.textContent = "";
+      lock.style.display = "flex";
+      setTimeout(() => input.focus(), 50);
+
+      const verify = () => {
+        if (input.value === teacherPassword) {
+          sessionStorage.setItem("tech_site_teacher_auth", teacherPassword);
+          lock.style.display = "none";
+          onSuccess();
+        } else {
+          err.textContent = "教員用パスワードが違います";
         }
+      };
+
+      btn.onclick = verify;
+      cancelBtn.onclick = () => { lock.style.display = "none"; };
+      input.onkeydown = (e) => { if (e.key === "Enter") verify(); };
+    }
+
+    function renderNotices(notices) {
+      if (!notices || notices.length === 0) return;
+      const container = document.getElementById("notice-container");
+      const list = document.getElementById("notice-list");
+      container.style.display = "block";
+
+      list.innerHTML = notices.map(n => `
+        <div class="notice-item">
+          ${n.important ? '<span class="badge-imp">重要</span>' : ''}
+          ${n.date ? `<span class="notice-date">[${esc(n.date)}]</span>` : ''}
+          <strong>${esc(n.title)}</strong>
+          ${n.body ? `<div style="margin-top:2px;color:#475569;">${esc(n.body)}</div>` : ''}
+        </div>
+      `).join("");
+    }
+
+    function setupTabs() {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.onclick = () => {
+          const targetGrade = btn.dataset.grade;
+          const activateTab = () => {
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            currentGrade = targetGrade;
+            loadGrade(currentGrade);
+          };
+
+          if (targetGrade === "teacher") {
+            promptTeacherAuth(activateTab);
+          } else {
+            activateTab();
+          }
+        };
+      });
+    }
+
+    async function loadGrade(gradeKey) {
+      const container = document.getElementById("zones-container");
+      container.classList.toggle("teacher-view", gradeKey === "teacher");
+      container.innerHTML = '<div class="empty-msg">読み込み中...</div>';
+
+      try {
+        if (!cache[gradeKey]) {
+          const res = await fetch(`${GRADE_FILES[gradeKey]}?t=${Date.now()}`);
+          if (!res.ok) throw new Error("not found");
+          cache[gradeKey] = await res.json();
+        }
+        renderZones(cache[gradeKey].zones || [], gradeKey === "teacher");
+      } catch (e) {
+        container.innerHTML = '<div class="empty-msg">まだ授業データが登録されていません。</div>';
+      }
+    }
+
+    function renderZones(zones, isTeacher) {
+      const container = document.getElementById("zones-container");
+      const visibleZones = zones.filter(z => !z.is_hidden);
+
+      if (visibleZones.length === 0) {
+        container.innerHTML = '<div class="empty-msg">現在公開中のコンテンツはありません。</div>';
+        return;
       }
 
-      const tabBar = document.getElementById('grade-tab-bar');
-      tabBar.innerHTML = '';
-      gradesList.forEach((g, idx) => {
-        const btn = document.createElement('button');
-        btn.className = 'grade-tab-btn' + (g.isTool ? ' tool-tab' : '') + (idx === selectedGradeIdx ? ' active' : '');
-        btn.textContent = g.grade_name;
-        btn.addEventListener('click', () => {
-          selectedGradeIdx = idx;
-          selectedField = 'すべて';
-          localStorage.setItem(GRADE_STORAGE_KEY, g.grade_name);
-          document.querySelectorAll('.grade-tab-btn').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          renderGradeZones(gradesList[idx]);
-        });
-        tabBar.appendChild(btn);
+      const activeZones = visibleZones.filter(z => !z.is_done);
+      const doneZones = visibleZones.filter(z => z.is_done);
+
+      let html = "";
+      let seq = 1;
+
+      activeZones.forEach((z, idx) => {
+        html += buildZoneHTML(z, seq++, idx === 0, false);
       });
 
-      if (gradesList.length > 0) {
-        renderGradeZones(gradesList[selectedGradeIdx]);
-      }
-    }
-
-    function getFieldThemeClass(fieldName) {
-      if (!fieldName) return 'theme-common';
-      if (fieldName.includes('材料')) return 'theme-material';
-      if (fieldName.includes('エネルギー')) return 'theme-energy';
-      if (fieldName.includes('生物')) return 'theme-bio';
-      if (fieldName.includes('情報')) return 'theme-info';
-      return 'theme-common';
-    }
-
-    function createZoneCardElement(zone, autoNumber, isDone) {
-      const imageItems = (zone.image_items || []).filter(x => x && x.image_file);
-      const appItems = (zone.app_items || []).filter(x => x && x.html_file);
-      const webItems = (zone.web_items || []).filter(x => x && x.url);
-      const pdfItems = (zone.pdf_items || []).filter(x => x && x.file);
-      const codeItems = (zone.code_items || []).filter(x => x && x.code);
-      const totalCount = imageItems.length + appItems.length + webItems.length + pdfItems.length + codeItems.length;
-
-      const card = document.createElement('div');
-      card.className = 'zone-card' + (isDone ? ' is-done' : '');
-
-      const fieldHtml = zone.field
-        ? `<span class="zone-field-tag ${getFieldThemeClass(zone.field)}">${escapeHtml(zone.field)}</span>`
-        : '';
-      const doneTagHtml = isDone ? `<span class="done-badge">授業済み</span>` : '';
-
-      const header = document.createElement('div');
-      header.className = 'zone-header';
-      header.innerHTML = `
-        <div class="zone-left">
-          <div class="zone-num-badge">${autoNumber}</div>
-          <div class="zone-title-area">
-            ${fieldHtml}${doneTagHtml}
-            <h3 class="zone-title">${escapeHtml((zone.zone_title || '').trim() || '授業ゾーン')}</h3>
-            <div class="zone-count-info">教材・画像・資料：${totalCount}件</div>
-          </div>
-        </div>
-        <div class="zone-toggle-icon">▼ 開く</div>
-      `;
-
-      const body = document.createElement('div');
-      body.className = 'zone-body';
-
-      if (zone.instruction) {
-        const inst = document.createElement('div');
-        inst.className = 'zone-instruction';
-        inst.textContent = zone.instruction;
-        body.appendChild(inst);
+      if (doneZones.length > 0) {
+        html += `<div class="done-section-title">✅ ${isTeacher ? "完了済みの項目" : "授業済みの単元"}</div>`;
+        doneZones.forEach(z => {
+          html += buildZoneHTML(z, seq++, false, true);
+        });
       }
 
-      // 見本画像・板書写真グリッド
-      if (imageItems.length > 0) {
-        const imgGrid = document.createElement('div');
-        imgGrid.className = 'image-grid';
-        imageItems.forEach(item => {
-          const imgCard = document.createElement('div');
-          imgCard.className = 'img-card';
-          const titleText = (item.title || '').trim() || '見本画像';
-          const descHtml = item.description ? `<div class="img-card-desc">${escapeHtml(item.description)}</div>` : '';
-          imgCard.innerHTML = `
-            <img src="${escapeHtml(item.image_file)}" alt="${escapeHtml(titleText)}" loading="lazy">
-            <div class="img-card-body">
-              <div class="img-card-title">🖼️ ${escapeHtml(titleText)}</div>
-              ${descHtml}
+      container.innerHTML = html;
+
+      container.querySelectorAll(".zone-header").forEach(header => {
+        header.onclick = () => {
+          header.parentElement.classList.toggle("open");
+        };
+      });
+    }
+
+    function buildZoneHTML(z, num, isOpen, isDone) {
+      const unifiedCards = [];
+
+      (z.image_items || []).forEach((item, idx) => {
+        if (!item.is_hidden && item.image_file) {
+          unifiedCards.push({ type: "image", order: getOrder(item), subIdx: idx, data: item });
+        }
+      });
+
+      (z.app_items || []).forEach((item, idx) => {
+        if (!item.is_hidden && item.html_file) {
+          unifiedCards.push({ type: "app", order: getOrder(item), subIdx: idx, data: item });
+        }
+      });
+
+      (z.web_items || []).forEach((item, idx) => {
+        if (!item.is_hidden && item.url) {
+          unifiedCards.push({ type: "web", order: getOrder(item), subIdx: idx, data: item });
+        }
+      });
+
+      (z.pdf_items || []).forEach((item, idx) => {
+        if (!item.is_hidden && item.file) {
+          unifiedCards.push({ type: "pdf", order: getOrder(item), subIdx: idx, data: item });
+        }
+      });
+
+      unifiedCards.sort((a, b) => a.order - b.order);
+
+      let cardsHTML = "";
+      unifiedCards.forEach(entry => {
+        const item = entry.data;
+        if (entry.type === "image") {
+          const src = encodeFilePath(item.image_file);
+          cardsHTML += `
+            <div class="res-card">
+              <div>
+                <span class="res-badge badge-img">見本画像・写真</span>
+                <div class="res-title">${esc(item.title || "見本画像")}</div>
+                ${item.description ? `<div class="res-desc">${esc(item.description)}</div>` : ""}
+                <img class="res-thumb" src="${src}" alt="${esc(item.title)}" onclick="openImageModal('${src}')" />
+              </div>
+              <button class="res-btn btn-img" onclick="openImageModal('${src}')">画像を拡大する</button>
             </div>
           `;
-          imgCard.addEventListener('click', () => {
-            openImageModal(titleText, item.image_file);
-          });
-          imgGrid.appendChild(imgCard);
-        });
-        body.appendChild(imgGrid);
-      }
-
-      const resList = document.createElement('div');
-      resList.className = 'resource-list';
-
-      // 0. 自作HTMLアプリ
-      appItems.forEach(item => {
-        const div = document.createElement('div');
-        div.className = 'res-card app-card';
-        const badge = (item.badge || '').trim() || '自作HTMLアプリ';
-        const titleText = (item.title || '').trim() || '学習アプリ';
-        const descHtml = item.description ? `<div class="res-desc">${escapeHtml(item.description)}</div>` : '';
-        div.innerHTML = `
-          <div class="res-info">
-            <span class="res-badge kind-app">${escapeHtml(badge)}</span>
-            <div class="res-title">${escapeHtml(titleText)}</div>
-            ${descHtml}
-          </div>
-          <button type="button" class="res-btn btn-app">アプリを起動 ▶</button>
-        `;
-        div.addEventListener('click', () => {
-          openHtmlAppFile(titleText, item.html_file);
-        });
-        resList.appendChild(div);
-      });
-
-      // 1. 外部リンク・動画・提出URL
-      webItems.forEach(item => {
-        const a = document.createElement('a');
-        a.className = 'res-card';
-        a.href = item.url;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-
-        let kindClass = 'kind-web';
-        let btnClass = 'btn-web';
-        let btnText = 'サイトを開く ↗';
-        let defaultTitle = '学習サイト';
-
-        if (item.kind === '解説動画') {
-          kindClass = 'kind-video';
-          btnClass = 'btn-video';
-          btnText = '動画を見る ▶';
-          defaultTitle = '解説動画';
-        } else if (item.kind === '課題提出・アンケート') {
-          kindClass = 'kind-submit';
-          btnClass = 'btn-submit';
-          btnText = '提出画面へ ↗';
-          defaultTitle = '課題提出';
+        } else if (entry.type === "app") {
+          const href = encodeFilePath(item.html_file);
+          cardsHTML += `
+            <div class="res-card">
+              <div>
+                <span class="res-badge badge-app">${esc(item.badge || "自作HTMLアプリ")}</span>
+                <div class="res-title">${esc(item.title || "学習アプリ")}</div>
+                ${item.description ? `<div class="res-desc">${esc(item.description)}</div>` : ""}
+              </div>
+              <a class="res-btn btn-app" href="${href}" target="_blank" rel="noopener">アプリを開く</a>
+            </div>
+          `;
+        } else if (entry.type === "web") {
+          cardsHTML += `
+            <div class="res-card">
+              <div>
+                <span class="res-badge badge-web">${esc(item.kind || "外部リンク")}</span>
+                <div class="res-title">${esc(item.title || "学習サイト")}</div>
+                ${item.description ? `<div class="res-desc">${esc(item.description)}</div>` : ""}
+              </div>
+              <a class="res-btn btn-web" href="${esc(item.url)}" target="_blank" rel="noopener">ページを開く</a>
+            </div>
+          `;
+        } else if (entry.type === "pdf") {
+          const href = encodeFilePath(item.file);
+          cardsHTML += `
+            <div class="res-card">
+              <div>
+                <span class="res-badge badge-pdf">${esc(item.badge || "プリント")}</span>
+                <div class="res-title">${esc(item.title || "プリント")}</div>
+                ${item.description ? `<div class="res-desc">${esc(item.description)}</div>` : ""}
+              </div>
+              <a class="res-btn btn-pdf" href="${href}" target="_blank" rel="noopener">PDFを開く</a>
+            </div>
+          `;
         }
+      });
 
-        const titleText = (item.title || '').trim() || defaultTitle;
-        const descHtml = item.description ? `<div class="res-desc">${escapeHtml(item.description)}</div>` : '';
-        a.innerHTML = `
-          <div class="res-info">
-            <span class="res-badge ${kindClass}">${escapeHtml(item.kind || '学習サイト・アプリ')}</span>
-            <div class="res-title">${escapeHtml(titleText)}</div>
-            ${descHtml}
+      const codes = (z.code_items || [])
+        .filter(item => !item.is_hidden && item.code)
+        .sort((a, b) => getOrder(a) - getOrder(b));
+
+      let codesHTML = "";
+      codes.forEach((item, i) => {
+        const codeId = `code-${num}-${i}-${Math.random().toString(36).slice(2, 6)}`;
+        codesHTML += `
+          <div class="code-box">
+            <div class="code-header">
+              <span>💻 ${esc(item.title || "サンプルコード")} ${item.language ? `(${esc(item.language)})` : ""}</span>
+              <button class="copy-btn" onclick="copyCode('${codeId}', this)">コピー</button>
+            </div>
+            <pre id="${codeId}">${esc(item.code)}</pre>
           </div>
-          <div class="res-btn ${btnClass}">${btnText}</div>
         `;
-        resList.appendChild(a);
       });
 
-      // 2. 配布プリント・PDF
-      pdfItems.forEach(item => {
-        const a = document.createElement('a');
-        a.className = 'res-card';
-        a.href = item.file;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-
-        const label = (item.badge || '').trim() || 'プリント';
-        const titleText = (item.title || '').trim() || 'プリント';
-        const descHtml = item.description ? `<div class="res-desc">${escapeHtml(item.description)}</div>` : '';
-        a.innerHTML = `
-          <div class="res-info">
-            <span class="res-badge kind-pdf">${escapeHtml(label)}</span>
-            <div class="res-title">${escapeHtml(titleText)}</div>
-            ${descHtml}
+      return `
+        <article class="zone-card ${isOpen ? "open" : ""} ${isDone ? "done-zone" : ""}">
+          <div class="zone-header">
+            <div class="zone-title-wrap">
+              <span class="zone-num">${num}</span>
+              <span class="zone-title">${esc(z.zone_title || "無題の単元")}</span>
+              ${z.field ? `<span class="zone-field">${esc(z.field)}</span>` : ""}
+            </div>
+            <span class="zone-toggle-icon">▼</span>
           </div>
-          <div class="res-btn btn-pdf">プリントを開く</div>
-        `;
-        resList.appendChild(a);
-      });
-
-      // 3. サンプルコード
-      codeItems.forEach(item => {
-        const codeBox = document.createElement('div');
-        codeBox.className = 'code-card';
-        const langHtml = item.language ? `<span class="code-lang">${escapeHtml(item.language)}</span>` : '';
-        const titleText = (item.title || '').trim() || 'サンプルコード';
-        codeBox.innerHTML = `
-          <div class="code-header">
-            <div>${langHtml}<strong>${escapeHtml(titleText)}</strong></div>
-            <button class="copy-btn">コピー</button>
+          <div class="zone-body">
+            ${z.instruction ? `<div class="zone-instruction">${esc(z.instruction)}</div>` : ""}
+            ${cardsHTML ? `<div class="cards-grid">${cardsHTML}</div>` : ""}
+            ${codesHTML}
           </div>
-          <pre><code>${escapeHtml(item.code)}</code></pre>
-        `;
-        const copyBtn = codeBox.querySelector('.copy-btn');
-        copyBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          navigator.clipboard.writeText(item.code).then(() => {
-            copyBtn.textContent = 'コピー完了！';
-            setTimeout(() => { copyBtn.textContent = 'コピー'; }, 2000);
-          });
-        });
-        resList.appendChild(codeBox);
-      });
-
-      if (totalCount === 0) {
-        resList.innerHTML = '<p class="empty-msg">このゾーンにはまだ教材が登録されていません。</p>';
-      }
-
-      body.appendChild(resList);
-
-      header.addEventListener('click', () => {
-        const isOpen = card.classList.toggle('is-expanded');
-        header.querySelector('.zone-toggle-icon').textContent = isOpen ? '▲ 閉じる' : '▼ 開く';
-      });
-
-      card.appendChild(header);
-      card.appendChild(body);
-      return card;
+        </article>
+      `;
     }
 
-    function renderGradeZones(grade) {
-      const visibleZones = (grade.zones || []).filter(z => z && !z.is_hidden);
-
-      const numberedZones = visibleZones.map((z, idx) => ({
-        zone: z,
-        autoNumber: idx + 1
-      }));
-
-      // 分野フィルターバー
-      const fieldSet = new Set();
-      numberedZones.forEach(item => { if (item.zone.field) fieldSet.add(item.zone.field); });
-
-      const filterBar = document.getElementById('field-filter-bar');
-      filterBar.innerHTML = '';
-      if (fieldSet.size <= 1) {
-        filterBar.style.display = 'none';
-      } else {
-        filterBar.style.display = 'flex';
-        ['すべて', ...Array.from(fieldSet)].forEach(fName => {
-          const chip = document.createElement('button');
-          chip.className = 'field-chip' + (selectedField === fName ? ' active' : '');
-          chip.textContent = fName;
-          chip.addEventListener('click', () => {
-            selectedField = fName;
-            renderGradeZones(grade);
-          });
-          filterBar.appendChild(chip);
-        });
-      }
-
-      const filteredZones = selectedField === 'すべて'
-        ? numberedZones
-        : numberedZones.filter(item => item.zone.field === selectedField);
-
-      // 「進行中」と「授業済み（is_done: true）」に自動分離
-      const activeZones = filteredZones.filter(item => !item.zone.is_done);
-      const doneZones = filteredZones.filter(item => item.zone.is_done);
-
-      // 上半分：進行中の単元
-      const container = document.getElementById('zones-container');
-      container.innerHTML = '';
-
-      if (activeZones.length === 0 && doneZones.length === 0) {
-        container.innerHTML = '<p class="empty-msg">現在公開されている項目はありません。</p>';
-      } else if (activeZones.length === 0) {
-        container.innerHTML = '<p class="empty-msg">進行中の単元はありません（すべて下の「授業済みの単元」に入っています）。</p>';
-      } else {
-        activeZones.forEach(({ zone, autoNumber }) => {
-          container.appendChild(createZoneCardElement(zone, autoNumber, false));
-        });
-      }
-
-      // 下半分：授業済みの単元
-      const doneSection = document.getElementById('done-zone-section');
-      const doneContainer = document.getElementById('done-zones-container');
-      const jumpDoneBtn = document.getElementById('jump-done-btn');
-      doneContainer.innerHTML = '';
-
-      if (doneZones.length === 0) {
-        doneSection.style.display = 'none';
-        jumpDoneBtn.style.display = 'none';
-      } else {
-        doneSection.style.display = 'block';
-        jumpDoneBtn.style.display = 'inline-block';
-        document.getElementById('done-section-title').textContent = `📁 授業済みの単元（${doneZones.length}件・復習用）`;
-        doneZones.forEach(({ zone, autoNumber }) => {
-          doneContainer.appendChild(createZoneCardElement(zone, autoNumber, true));
-        });
-      }
+    function openImageModal(src) {
+      const modal = document.getElementById("img-modal");
+      document.getElementById("img-modal-target").src = src;
+      modal.style.display = "flex";
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+    function copyCode(id, btn) {
+      const text = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = "コピー完了！";
+        setTimeout(() => { btn.textContent = orig; }, 1500);
+      });
     }
+
+    init();
   </script>
 </body>
 </html>
