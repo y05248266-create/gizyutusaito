@@ -51,8 +51,16 @@
     {
       "is_hidden": false,
       "is_done": false,
-      "zone_title": "情報モラル(応用)ビデオ鑑賞",
-      "field": "情報の技術"
+      "zone_title": "ビデオを見て、情報モラルを身に着けよう",
+      "field": "情報の技術",
+      "web_items": [
+        {
+          "is_hidden": false,
+          "kind": "学習サイト・アプリ",
+          "title": "学習サイト",
+          "url": "https://y05248266-create.github.io/zyouhoumorarubideo/"
+        }
+      ]
     },
     {
       "is_hidden": false,
