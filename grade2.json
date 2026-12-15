@@ -59,6 +59,7 @@
       "image_items": [
         {
           "is_hidden": false,
+          "order": 2,
           "title": "電気点検保守パトロール神モード現在学年最高得点画像",
           "image_file": "materials/Screenshot 2026-12-11 12.29.51.png"
         }
@@ -66,6 +67,7 @@
       "web_items": [
         {
           "is_hidden": false,
+          "order": 1,
           "kind": "学習サイト・アプリ",
           "title": "学習サイト＋保守点検パトロール",
           "url": "https://y05248266-create.github.io/denkikinohosyutennken/"
