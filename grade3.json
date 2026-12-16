@@ -40,6 +40,20 @@
           "title": "学習サイト",
           "url": "https://y05248266-create.github.io/zyouhoukisonohukusyuu3nnnenn/"
         }
+      ],
+      "pdf_items": [
+        {
+          "is_hidden": false,
+          "badge": "プリント",
+          "title": "プリント",
+          "file": "materials/3.2.D.pdf"
+        },
+        {
+          "is_hidden": false,
+          "badge": "プリント",
+          "title": "プリント答え",
+          "file": "materials/3.2.D_teacher.pdf"
+        }
       ]
     },
     {
