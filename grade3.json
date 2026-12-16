@@ -7,9 +7,24 @@
       "field": "情報の技術",
       "web_items": [
         {
+          "is_hidden": false,
           "kind": "学習サイト・アプリ",
           "title": "学習サイト",
           "url": "https://y05248266-create.github.io/zyouhoumorarukaruta3nenn/"
+        }
+      ],
+      "pdf_items": [
+        {
+          "is_hidden": false,
+          "badge": "プリント",
+          "title": "プリント",
+          "file": "materials/3.1.D.pdf"
+        },
+        {
+          "is_hidden": false,
+          "badge": "プリント",
+          "title": "プリント",
+          "file": "materials/3.1.D_teacher.pdf"
         }
       ]
     },
@@ -20,6 +35,7 @@
       "field": "情報の技術",
       "web_items": [
         {
+          "is_hidden": false,
           "kind": "学習サイト・アプリ",
           "title": "学習サイト",
           "url": "https://y05248266-create.github.io/zyouhoukisonohukusyuu3nnnenn/"
@@ -33,6 +49,7 @@
       "field": "情報の技術",
       "web_items": [
         {
+          "is_hidden": false,
           "kind": "学習サイト・アプリ",
           "title": "学習サイト",
           "url": "https://y05248266-create.github.io/konnpyu-tanaiputode-taryou/"
@@ -46,6 +63,7 @@
       "field": "情報の技術",
       "web_items": [
         {
+          "is_hidden": false,
           "kind": "学習サイト・アプリ",
           "title": "学習サイト",
           "url": "https://y05248266-create.github.io/2sinnsuu/"
@@ -59,6 +77,7 @@
       "field": "情報の技術",
       "web_items": [
         {
+          "is_hidden": false,
           "kind": "学習サイト・アプリ",
           "title": "学習サイト",
           "url": "https://y05248266-create.github.io/titekizaisan/"
@@ -72,6 +91,7 @@
       "field": "情報の技術",
       "web_items": [
         {
+          "is_hidden": false,
           "kind": "学習サイト・アプリ",
           "title": "学習サイト",
           "url": "https://y05248266-create.github.io/keisokuseigyo2/"
@@ -85,6 +105,7 @@
       "field": "情報の技術",
       "web_items": [
         {
+          "is_hidden": false,
           "kind": "学習サイト・アプリ",
           "title": "アルゴロジックチャレンジ",
           "url": "https://algo.jeita.or.jp/prm/1/index.html",
@@ -99,12 +120,14 @@
       "field": "材料と加工の技術",
       "web_items": [
         {
+          "is_hidden": false,
           "kind": "学習サイト・アプリ",
           "title": "事前学習サイト",
           "url": "https://y05248266-create.github.io/handagotedene-mupure-to/",
           "description": "基本的に木材は1人1個です。誰かに”感謝の気持ちをもって渡す”人は2個までＯＫです。完成したら見せに来てください。評価に入れます。"
         },
         {
+          "is_hidden": false,
           "kind": "解説動画",
           "title": "木材キーホルダー作り方動画",
           "url": "https://drive.google.com/file/d/1tx9vU4BIzJ1ElfQEK1d_h05d9nRiDecZ/view?usp=sharing"
@@ -119,6 +142,7 @@
       "instruction": "最後の振り返りはグーグルフォームでの打ち込みにします。\n下記のサイトへアクセスして回答をしてください。\n最後の成績にも反映させます。",
       "web_items": [
         {
+          "is_hidden": false,
           "kind": "課題提出・アンケート",
           "title": "振り返り",
           "url": "https://forms.gle/5jabxYztAtf3L4pZA"
@@ -132,6 +156,7 @@
       "field": "エネルギー変換の技術",
       "web_items": [
         {
+          "is_hidden": false,
           "kind": "学習サイト・アプリ",
           "title": "学習サイト",
           "url": "https://y05248266-create.github.io/zidousya/"
