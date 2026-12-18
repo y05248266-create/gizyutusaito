@@ -7,6 +7,7 @@
       "field": "情報の技術",
       "web_items": [
         {
+          "is_hidden": false,
           "kind": "参考ページ",
           "title": "アルゴロジックジュニア答え",
           "url": "https://algo.jeita.or.jp/answer.html",
@@ -15,12 +16,13 @@
       ]
     },
     {
-      "is_hidden": true,
+      "is_hidden": false,
       "is_done": false,
       "zone_title": "3年アルゴロジックチャレンジ答え",
       "field": "情報の技術",
       "pdf_items": [
         {
+          "is_hidden": false,
           "badge": "プリント",
           "title": "プリント",
           "file": "materials/arugorozikkucyarenzikotae.pdf"
