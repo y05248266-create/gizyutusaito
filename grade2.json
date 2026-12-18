@@ -53,7 +53,7 @@
     },
     {
       "is_hidden": false,
-      "is_done": false,
+      "is_done": true,
       "zone_title": "電気機器の安全な使用と保守点検をマスターしよう",
       "field": "エネルギー変換の技術",
       "image_items": [
