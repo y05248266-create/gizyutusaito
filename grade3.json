@@ -79,6 +79,12 @@
           "kind": "学習サイト・アプリ",
           "title": "学習サイト",
           "url": "https://y05248266-create.github.io/konnpyu-tanaiputode-taryou/"
+        },
+        {
+          "is_hidden": false,
+          "kind": "課題提出・アンケート",
+          "title": "振り返り",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSciAhZqeflJZWCxR-W_LFgfpFJ7bPJnsCh1hnUBO2r6VtDl8g/viewform?usp=dialog"
         }
       ]
     },
