@@ -45,6 +45,12 @@
           "kind": "学習サイト・アプリ",
           "title": "学習サイト",
           "url": "https://y05248266-create.github.io/zyouhoukisonohukusyuu3nnnenn/"
+        },
+        {
+          "is_hidden": false,
+          "kind": "課題提出・アンケート",
+          "title": "振り返り",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSfb_0vTjVLE6juJBFxUOpVrrCXi4fH1aNuf-HPntJZWe6vA-w/viewform?usp=header"
         }
       ],
       "pdf_items": [
