@@ -32,6 +32,20 @@
           "title": "タイピングサイト",
           "url": "https://y05248266-create.github.io/taipinngusaito/"
         }
+      ],
+      "pdf_items": [
+        {
+          "is_hidden": false,
+          "badge": "プリント",
+          "title": "プリント",
+          "file": "materials/1.1.D.pdf"
+        },
+        {
+          "is_hidden": false,
+          "badge": "プリント",
+          "title": "プリント答え",
+          "file": "materials/1.1.D_teacher.pdf"
+        }
       ]
     },
     {
@@ -53,6 +67,12 @@
           "badge": "プリント",
           "title": "プリント",
           "file": "materials/1.2.D.pdf"
+        },
+        {
+          "is_hidden": false,
+          "badge": "プリント",
+          "title": "プリント答え",
+          "file": "materials/1.2.D_teacher.pdf"
         }
       ]
     },
