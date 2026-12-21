@@ -145,6 +145,24 @@
           "kind": "学習サイト・アプリ",
           "title": "学習サイト",
           "url": "https://y05248266-create.github.io/handadukerensyuu/"
+        },
+        {
+          "is_hidden": false,
+          "kind": "解説動画",
+          "title": "１はんだづけ練習　準備～部品差し込み",
+          "url": "https://drive.google.com/drive/folders/1mGke48j8xAXkGaObxAygRCiL5jji_CFe"
+        },
+        {
+          "is_hidden": false,
+          "kind": "解説動画",
+          "title": "２はんだづけ練習　",
+          "url": "https://drive.google.com/drive/folders/1mGke48j8xAXkGaObxAygRCiL5jji_CFe"
+        },
+        {
+          "is_hidden": false,
+          "kind": "解説動画",
+          "title": "３組み立て練習　ダイナモ回してLEDつけば成功",
+          "url": "https://drive.google.com/drive/folders/1mGke48j8xAXkGaObxAygRCiL5jji_CFe"
         }
       ]
     },
@@ -189,13 +207,13 @@
         {
           "is_hidden": false,
           "kind": "解説動画",
-          "title": "あんしんライトはんだづけ仕方動画",
+          "title": "１あんしんライトはんだづけ仕方動画",
           "url": "https://drive.google.com/file/d/1GkTQWfEtWHr7y2vag1KQRQxEECDcbx6f/view?usp=sharing"
         },
         {
           "is_hidden": false,
           "kind": "解説動画",
-          "title": "あんしんライト組み立て仕方動画",
+          "title": "２あんしんライト組み立て仕方動画",
           "url": "https://drive.google.com/file/d/1IM6Hj-9XtiplrOYD9_tlWkRhCPR5gIAK/view?usp=sharing"
         },
         {
