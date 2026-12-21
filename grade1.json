@@ -85,6 +85,18 @@
           "kind": "学習サイト・アプリ",
           "title": "学習サイト",
           "url": "https://y05248266-create.github.io/zyouhoumorarubideo2/"
+        },
+        {
+          "is_hidden": false,
+          "kind": "解説動画",
+          "title": "情報モラルビデオ③情報の記録性，公開性の重大さ",
+          "url": "https://www.youtube.com/watch?v=JrFfsCg6uXM"
+        },
+        {
+          "is_hidden": false,
+          "kind": "解説動画",
+          "title": "情報モラルビデオ④写真や動画が流出する怖さを知ろう",
+          "url": "https://www.youtube.com/watch?v=NDGcNN1DrHk"
         }
       ]
     },
