@@ -120,6 +120,16 @@
       "image_items": [
         {
           "is_hidden": false,
+          "title": "練習の表　★LEDなどの極性のある部品の向き注意",
+          "image_file": "materials/IMG_6928.jpg"
+        },
+        {
+          "is_hidden": false,
+          "title": "練習の裏　★リード線重ならないように",
+          "image_file": "materials/IMG_6927.jpg"
+        },
+        {
+          "is_hidden": false,
           "title": "練習の完成画像表",
           "image_file": "materials/rennsyuu.jpg"
         },
