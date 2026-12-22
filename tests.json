@@ -14,6 +14,21 @@
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSczy5ifupXv2_MDCVRCQGKZzSyM-ewVTlDGQf217OKwJ24Heg/viewform"
         }
       ]
+    },
+    {
+      "is_hidden": false,
+      "is_done": false,
+      "zone_title": "2年生学年末テスト　テスト対策プリント",
+      "field": "2年 テスト・課題",
+      "instruction": "いずれ授業でやります。おそらくテスト前です。",
+      "pdf_items": [
+        {
+          "is_hidden": false,
+          "badge": "テスト・課題",
+          "title": "プリント",
+          "file": "materials/R8 2nenn gakunennmatu testtaisaku.pdf"
+        }
+      ]
     }
   ]
 }
