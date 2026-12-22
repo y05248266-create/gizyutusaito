@@ -564,8 +564,183 @@ content:
                 label: プログラムコード本体
                 type: text
 
+  - name: tests
+    label: 4. テスト・課題
+    type: file
+    path: tests.json
+    fields:
+      - name: zones
+        label: テスト・課題一覧（公開中のものが上から 1, 2, 3... になります）
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.zone_title}（{fields.field}）"
+        fields:
+          - name: is_hidden
+            label: 一時非表示（ONにすると下書きになり生徒の画面から完全に隠れます）
+            type: boolean
+          - name: is_done
+            label: 終了済み（ONにすると下の「終了済みゾーン」に移動し薄く表示されます）
+            type: boolean
+          - name: zone_title
+            label: テスト名・課題タイトル
+            type: string
+          - name: field
+            label: 区分・学年など
+            type: select
+            options:
+              values:
+                - 1年 テスト・課題
+                - 2年 テスト・課題
+                - 3年 テスト・課題
+                - 定期テスト
+                - 小テスト・ワーク
+                - 共通・ガイダンス
+          - name: instruction
+            label: 範囲・提出期限・注意事項（任意）
+            type: text
+          - name: image_items
+            label: 【見本画像・範囲表写真】JPG/PNG画像を登録
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "[順:{fields.order}] {fields.title}"
+            fields:
+              - name: is_hidden
+                label: 一時非表示（ONにすると生徒の画面から隠れます）
+                type: boolean
+              - name: order
+                label: 表示順番（数字が小さいほど前に表示・空欄可）
+                type: number
+              - name: title
+                label: 画像のタイトル
+                type: string
+                default: 画像
+              - name: description
+                label: 補足説明（任意）
+                type: string
+              - name: image_file
+                label: 画像ファイルを選択（.jpg / .png）
+                type: image
+          - name: app_items
+            label: 【自作HTMLアプリ】.htmlファイルを登録
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "[順:{fields.order}] {fields.title}"
+            fields:
+              - name: is_hidden
+                label: 一時非表示（ONにすると生徒の画面から隠れます）
+                type: boolean
+              - name: order
+                label: 表示順番（数字が小さいほど前に表示・空欄可）
+                type: number
+              - name: badge
+                label: ラベル
+                type: string
+                default: 自作HTMLアプリ
+              - name: title
+                label: アプリのタイトル
+                type: string
+                default: 練習アプリ
+              - name: description
+                label: 生徒向けの説明文（任意）
+                type: string
+              - name: html_file
+                label: HTMLファイルを選択（.html）
+                type: file
+          - name: web_items
+            label: 【提出フォーム・解説動画・参考URL】URLを貼る項目
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "[順:{fields.order}] {fields.title}"
+            fields:
+              - name: is_hidden
+                label: 一時非表示（ONにすると生徒の画面から隠れます）
+                type: boolean
+              - name: order
+                label: 表示順番（数字が小さいほど前に表示・空欄可）
+                type: number
+              - name: kind
+                label: 種類を選択
+                type: select
+                default: 課題提出・アンケート
+                options:
+                  values:
+                    - 学習サイト・アプリ
+                    - 解説動画
+                    - 課題提出・アンケート
+                    - 参考ページ
+              - name: title
+                label: 表示タイトル
+                type: string
+                default: 課題提出
+              - name: url
+                label: URL（https://...）
+                type: string
+              - name: description
+                label: 補足説明（任意）
+                type: string
+          - name: pdf_items
+            label: 【過去問・対策プリント・PDF】PDFファイルを登録
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "[順:{fields.order}] {fields.title}"
+            fields:
+              - name: is_hidden
+                label: 一時非表示（ONにすると生徒の画面から隠れます）
+                type: boolean
+              - name: order
+                label: 表示順番（数字が小さいほど前に表示・空欄可）
+                type: number
+              - name: badge
+                label: ラベル
+                type: string
+                default: テスト・課題
+              - name: title
+                label: プリント名
+                type: string
+                default: プリント
+              - name: description
+                label: 補足説明（任意）
+                type: string
+              - name: file
+                label: PDFやプリントファイルを選択
+                type: file
+          - name: code_items
+            label: 【サンプルコード】プログラム文
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "[順:{fields.order}] {fields.title}"
+            fields:
+              - name: is_hidden
+                label: 一時非表示（ONにすると生徒の画面から隠れます）
+                type: boolean
+              - name: order
+                label: 表示順番（数字が小さいほど前に表示・空欄可）
+                type: number
+              - name: language
+                label: 言語（例：Python / JavaScript / HTML）
+                type: string
+              - name: title
+                label: コードのタイトル
+                type: string
+                default: サンプルコード
+              - name: code
+                label: プログラムコード本体
+                type: text
+
   - name: tools
-    label: 4. その他・ツール
+    label: 5. その他・ツール
     type: file
     path: tools.json
     fields:
@@ -739,7 +914,7 @@ content:
                 type: text
 
   - name: teacher
-    label: 5. 教員用（パスワード保護）
+    label: 6. 教員用（パスワード保護）
     type: file
     path: teacher.json
     fields:
