@@ -796,9 +796,9 @@ const GRADE_FILES = [
           .catch(() => ({ zones: [] }))
       )
     ])
-    .then(([common, g1, g2, g3, tools, teacher]) => {
+.then(([common, g1, g2, g3, tests, tools, teacher]) => {
       commonData = common;
-      const loadedGrades = [g1, g2, g3, tools, teacher];
+      const loadedGrades = [g1, g2, g3, tests, tools, teacher];
       const legacyGrades = common.grades || [];
 
       gradesList = GRADE_FILES.map((meta, idx) => {
