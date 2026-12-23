@@ -100,6 +100,20 @@
           "title": "情報モラルビデオ②SNSを通じた出会いの危険性",
           "url": "https://www.youtube.com/watch?v=VJfOAK_fhFA&list=PLGpGsGZ3lmbAOd2f-4u_Mx-BCn13GywDI&index=50"
         }
+      ],
+      "pdf_items": [
+        {
+          "is_hidden": false,
+          "badge": "プリント",
+          "title": "プリント",
+          "file": "materials/1.3.D.pdf"
+        },
+        {
+          "is_hidden": false,
+          "badge": "プリント",
+          "title": "プリント答え",
+          "file": "materials/1.3.D_teacher.pdf"
+        }
       ]
     },
     {
