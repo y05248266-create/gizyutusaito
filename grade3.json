@@ -86,6 +86,20 @@
           "title": "振り返り",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSciAhZqeflJZWCxR-W_LFgfpFJ7bPJnsCh1hnUBO2r6VtDl8g/viewform?usp=dialog"
         }
+      ],
+      "pdf_items": [
+        {
+          "is_hidden": false,
+          "badge": "プリント",
+          "title": "プリント",
+          "file": "materials/3.3.D.pdf"
+        },
+        {
+          "is_hidden": false,
+          "badge": "プリント",
+          "title": "プリント答え",
+          "file": "materials/3.3.D_teacher.pdf"
+        }
       ]
     },
     {
