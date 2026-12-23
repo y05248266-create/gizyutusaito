@@ -21,12 +21,32 @@
       "zone_title": "2年生学年末テスト　テスト対策プリント",
       "field": "2年 テスト・課題",
       "instruction": "いずれ授業でやります。おそらくテスト前です。",
+      "web_items": [
+        {
+          "is_hidden": false,
+          "kind": "学習サイト・アプリ",
+          "title": "カフートクラス用",
+          "url": "https://kahoot.it/"
+        },
+        {
+          "is_hidden": false,
+          "kind": "学習サイト・アプリ",
+          "title": "カフートソロプレイ",
+          "url": "https://kahoot.it/solo?quizId=1c15bb2b-b55c-4858-9aee-74b2979db767"
+        }
+      ],
       "pdf_items": [
         {
           "is_hidden": false,
           "badge": "テスト・課題",
           "title": "プリント",
           "file": "materials/R8 2nenn gakunennmatu testtaisaku.pdf"
+        },
+        {
+          "is_hidden": true,
+          "badge": "テスト・課題",
+          "title": "プリント答え",
+          "file": "materials/2nenngakunennmatutesutohannikotae.pdf"
         }
       ]
     }
