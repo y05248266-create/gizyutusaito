@@ -144,7 +144,7 @@
     },
     {
       "is_hidden": false,
-      "is_done": false,
+      "is_done": true,
       "zone_title": "アルゴロジックチャレンジを通して、プログラミング的思考力を育てる",
       "field": "情報の技術",
       "web_items": [
